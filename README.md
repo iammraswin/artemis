@@ -1,4 +1,4 @@
-# Project Folder Structurr
+# Project Folder Structure
 
 ```text
 Artimis/
