@@ -1,0 +1,17 @@
+# CST Studio Suite backup folders and lock/temp files
+*.bak1/
+*.bak/
+*.lok
+**/ModelCache/
+**/Result/
+**/Temp/
+
+
+# Microsoft Office temporary files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# OS generated files
+.DS_Store
+Thumbs.db

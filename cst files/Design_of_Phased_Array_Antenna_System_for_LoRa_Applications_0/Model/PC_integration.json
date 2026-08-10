@@ -1,0 +1,94 @@
+{
+   "execution": {
+      "classname": "SMAPowerByEmagHPCFrame",
+      "libname": "SMAPowerByEmagUI"
+   },
+   "inputVariables": [
+      {
+         "name": "wg",
+         "type": "float",
+         "value": 270.0
+      },
+      {
+         "name": "lg",
+         "type": "float",
+         "value": 462.0
+      },
+      {
+         "name": "hg",
+         "type": "float",
+         "value": 0.035
+      },
+      {
+         "name": "ws",
+         "type": "float",
+         "value": 270.0
+      },
+      {
+         "name": "ls",
+         "type": "float",
+         "value": 462.0
+      },
+      {
+         "name": "hs",
+         "type": "float",
+         "value": 1.6
+      },
+      {
+         "name": "wp",
+         "type": "float",
+         "value": 86.0
+      },
+      {
+         "name": "lp",
+         "type": "float",
+         "value": 60.0
+      },
+      {
+         "name": "hp",
+         "type": "float",
+         "value": 0.035
+      },
+      {
+         "name": "wf",
+         "type": "float",
+         "value": 2.95
+      },
+      {
+         "name": "lf",
+         "type": "float",
+         "value": 70.0
+      },
+      {
+         "name": "x",
+         "type": "float",
+         "value": 92.5
+      },
+      {
+         "name": "wc",
+         "type": "float",
+         "value": 6.251
+      },
+      {
+         "name": "wff",
+         "type": "float",
+         "value": 7.5
+      },
+      {
+         "name": "TL3",
+         "type": "float",
+         "value": 75.0
+      },
+      {
+         "name": "z",
+         "type": "float",
+         "value": 3.0
+      },
+      {
+         "name": "hgraph",
+         "type": "float",
+         "value": 0.035
+      }
+   ],
+   "outputVariables": []
+}

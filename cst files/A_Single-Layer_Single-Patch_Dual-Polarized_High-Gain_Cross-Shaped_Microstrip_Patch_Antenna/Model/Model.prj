@@ -1,0 +1,21 @@
+[Version]
+2
+[ProjectVersion]
+'# MWS Version: Version 2019.0 - Sep 20 2018 - ACIS 28.0.2 -
+[Author]
+Firaz
+[Mesh Cells]
+343,616
+[Mesh Type]
+Hexahedral
+[Last Problem Type]
+High Frequency
+[Last Solver Type]
+HF Time Domain
+[Last Solver Type Abb]
+t
+[Results]
+Time Domain: S-Parameter
+[Modeler Unique ID]
+5:a_single-layer_single-patch_dual-polarized_high-gain_cross-shaped_microstrip_patch_antenna.cst?a2c6f6f33d907439125d993b07d5e20e?34818:numberofparameters=13:port=1>mode=1>zre=0>zim=0:::r1?r2?xf?yf?hg?hp?hs?lg?lp?ls?wg?wp?ws
+[Comment]

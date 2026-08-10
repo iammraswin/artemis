@@ -1,0 +1,19 @@
+# Auto detect text files and perform LF normalization for text files
+* text=auto
+
+# Treat CST Studio Suite model, binary, cache, and data files as binary to avoid EOL conversions
+*.cst binary
+*.bwc binary
+*.sat binary
+*.sab binary
+*.mat binary
+*.mod binary
+
+# Office files and documents
+*.docx binary
+*.xlsx binary
+*.pdf binary
+
+# Disable text line ending conversion for all CST project directory files
+"cst files/**" -text
+

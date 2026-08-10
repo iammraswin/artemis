@@ -1,0 +1,109 @@
+{
+    "parameters": [
+        {
+            "descr": "ground length",
+            "expr": "40",
+            "name": "Lg",
+            "value": "40"
+        },
+        {
+            "descr": "width ground",
+            "expr": "40",
+            "name": "wg",
+            "value": "40"
+        },
+        {
+            "descr": "length substrate",
+            "expr": "40",
+            "name": "Ls",
+            "value": "40"
+        },
+        {
+            "descr": "width substrate",
+            "expr": "40",
+            "name": "ws",
+            "value": "40"
+        },
+        {
+            "descr": "ground height",
+            "expr": "0.1",
+            "name": "hg",
+            "value": "0.1"
+        },
+        {
+            "descr": "substrate height",
+            "expr": "3.2",
+            "name": "hs",
+            "value": "3.2"
+        },
+        {
+            "descr": "lenght patch",
+            "expr": "24",
+            "name": "Lp",
+            "value": "24"
+        },
+        {
+            "descr": "width patch",
+            "expr": "28",
+            "name": "wp",
+            "value": "28"
+        },
+        {
+            "descr": "patch height",
+            "expr": "0.035",
+            "name": "hp",
+            "value": "0.035"
+        },
+        {
+            "expr": "2",
+            "name": "x",
+            "value": "2"
+        },
+        {
+            "expr": "2",
+            "name": "y",
+            "value": "2"
+        },
+        {
+            "descr": "capacitance",
+            "expr": "1.3e-12",
+            "name": "Cv",
+            "value": "1.3e-12"
+        },
+        {
+            "expr": "100",
+            "name": "l",
+            "value": "100"
+        },
+        {
+            "expr": "7",
+            "name": "rad",
+            "value": "7"
+        },
+        {
+            "descr": "Graphene: sheetThickness in Project Units",
+            "expr": "1.0000000000000001e-05",
+            "name": "Graphene2_thickness",
+            "value": "1.0000000000000001e-05"
+        },
+        {
+            "descr": "Graphene: Temperature in K",
+            "expr": "300",
+            "name": "Graphene2_temperature",
+            "value": "300"
+        },
+        {
+            "descr": "Graphene: chemicalPotential in eV",
+            "expr": "0.5",
+            "name": "Graphene2_chemPotential",
+            "value": "0.5"
+        },
+        {
+            "descr": "Graphene: relaxationTime in ps",
+            "expr": "1",
+            "name": "Graphene2_relaxTime",
+            "value": "1"
+        }
+    ],
+    "version": 1
+}

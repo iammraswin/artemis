@@ -1,0 +1,21 @@
+[Version]
+2
+[ProjectVersion]
+'# MWS Version: Version 2019.0 - Sep 20 2018 - ACIS 28.0.2 -
+[Author]
+Firaz
+[Mesh Cells]
+233,244
+[Mesh Type]
+Hexahedral
+[Last Problem Type]
+High Frequency
+[Last Solver Type]
+HF Time Domain
+[Last Solver Type Abb]
+t
+[Results]
+Time Domain: S-Parameter
+[Modeler Unique ID]
+5:dual-band_frequency-reconfigurable_flexible_wearable_textile_antenna graphene.cst?3f98d9dee71116cdea35a141ce1c6987?48116:numberofparameters=15:port=1>mode=1>zre=0>zim=0:::cv?graphene2_chempotential?graphene2_relaxtime?graphene2_temperature?graphene2_thickness?lg?lp?ls?hg?hp?hs?wg?wp?ws?x
+[Comment]
