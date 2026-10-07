@@ -1,4 +1,4 @@
-9
+11
 0
 0
 7
@@ -9,6 +9,8 @@ Farfield Result
 Farfield and Antenna Properties
 P
 ED10
+Farfield Result^+MWS+DS.rtp
+VBA
 1
 Max Gain at selected Frequency
 Gain (IEEE),Phi=0.0,Max. Value (Subrange)
@@ -18,6 +20,8 @@ Farfield Result
 Farfield and Antenna Properties
 P
 ED10
+Farfield Result^+MWS+DS.rtp
+VBA
 1
 Gain (IEEE),Phi=0.0,Max. Value (Subrange)
 Directivity,Phi=0.0,Max. Value (Subrange)
@@ -27,6 +31,8 @@ Farfield Result
 Farfield and Antenna Properties
 P
 ED10
+Farfield Result^+MWS+DS.rtp
+VBA
 1
 Directivity,Phi=0.0,Max. Value (Subrange)
 Realized Gain,Phi=0.0,Max. Value (Subrange)
@@ -36,6 +42,8 @@ Farfield Result
 Farfield and Antenna Properties
 P
 ED10
+Farfield Result^+MWS+DS.rtp
+VBA
 1
 Realized Gain,Phi=0.0,Max. Value (Subrange)
 Gain (IEEE),Phi=0.0,Max. Value (Subrange)_1
@@ -45,6 +53,8 @@ Farfield Result
 Farfield and Antenna Properties
 P
 ED10
+Farfield Result^+MWS+DS.rtp
+VBA
 1
 Gain (IEEE),Phi=0.0,Max. Value (Subrange)_1
 Directivity,Phi=0.0,Max. Value (Subrange)_1
@@ -54,6 +64,8 @@ Farfield Result
 Farfield and Antenna Properties
 P
 ED10
+Farfield Result^+MWS+DS.rtp
+VBA
 1
 Directivity,Phi=0.0,Max. Value (Subrange)_1
 Gain (IEEE),Phi=0.0,Max. Value (Subrange)_2
@@ -63,6 +75,8 @@ Farfield Result
 Farfield and Antenna Properties
 P
 ED10
+Farfield Result^+MWS+DS.rtp
+VBA
 1
 Gain (IEEE),Phi=0.0,Max. Value (Subrange)_2
 0

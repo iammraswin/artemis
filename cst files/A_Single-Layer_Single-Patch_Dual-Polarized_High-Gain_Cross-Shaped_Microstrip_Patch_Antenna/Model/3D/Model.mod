@@ -1,4 +1,4 @@
-'# MWS Version: Version 2019.0 - Sep 20 2018 - ACIS 28.0.2 -
+'# MWS Version: Version 2024.1 - Oct 16 2023 - ACIS 33.0.1 -
 
 '# length = mm
 '# frequency = GHz
@@ -1581,4 +1581,27 @@ Solid.ChangeIndividualColor "component1:patch", "0", "0", "0"
 Solid.ChangeMaterial "component1:patch", "Copper (annealed)" 
 Solid.SetUseIndividualColor "component1:patch", 1
 Solid.ChangeIndividualColor "component1:patch", "255", "255", "0"
+
+'@ define time domain solver parameters
+
+'[VERSION]2024.1|33.0.1|20231016[/VERSION]
+Mesh.SetCreator "High Frequency" 
+
+With Solver 
+     .Method "Hexahedral"
+     .CalculationType "TD-S"
+     .StimulationPort "All"
+     .StimulationMode "All"
+     .SteadyStateLimit "-40"
+     .MeshAdaption "False"
+     .AutoNormImpedance "False"
+     .NormingImpedance "50"
+     .CalculateModesOnly "False"
+     .SParaSymmetry "False"
+     .StoreTDResultsInCache  "False"
+     .RunDiscretizerOnly "False"
+     .FullDeembedding "False"
+     .SuperimposePLWExcitation "False"
+     .UseSensitivityAnalysis "False"
+End With
 

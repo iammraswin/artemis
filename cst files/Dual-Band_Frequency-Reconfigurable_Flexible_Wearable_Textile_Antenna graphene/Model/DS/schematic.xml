@@ -1,14 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<SchematicTopology Version="2.3" Seed="1" Grid="25">
-    <BasePath>F:/CST/Dual-Band_Frequency-Reconfigurable_Flexible_Wearable_Textile_Antenna graphene/Model/DS</BasePath>
-    <Block ForeignId="738643274" Id="1" Class="MWSSCHEM">
+<SchematicTopology Version="2.5" Seed="1" Grid="25">
+    <Block Id="1" ForeignId="738643274" Class="MWSSCHEM" ImageIndex="1">
         <Size Height="150" Width="150"/>
-        <Pins>
-            <Pin X="-75" Y="0" Index="0" BlockPosition="Left">
-                <Label>1</Label>
+        <Pins Options="" Distribution="Custom">
+            <Pin Index="0" Port="0" BlockPosition="Left">
+                <Label>1<LabelAppearance VerticalMargin="0" RightMargin="0" Color="#000000" LeftMargin="0" Placement="Inside" HorizontalMargin="0" Flags="Right Top">
+                        <Font PointSize="16"/>
+                    </LabelAppearance>
+                </Label>
             </Pin>
+            <Ports>
+                <Port Name="1" Label=""/>
+            </Ports>
         </Pins>
-        <Image Scale="AutoFit" FileName="../3D/Model.dib"/>
+        <Image IconPosition="TopRight" FileName="../3D/Model.dib" Scale="AutoFit">
+            <Size Height="256" Width="256"/>
+        </Image>
         <Pos X="75" Y="75"/>
         <ToolTip>CST MICROWAVE STUDIO schematic block MWSSCHEM1</ToolTip>
     </Block>

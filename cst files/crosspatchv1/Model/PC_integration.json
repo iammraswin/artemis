@@ -1,0 +1,74 @@
+{
+   "execution": {
+      "classname": "SMAPowerByEmagHPCFrame",
+      "libname": "SMAPowerByEmagUI"
+   },
+   "inputVariables": [
+      {
+         "name": "W_sub",
+         "type": "float",
+         "value": 15.0
+      },
+      {
+         "name": "L_sub",
+         "type": "float",
+         "value": 18.0
+      },
+      {
+         "name": "h_sub",
+         "type": "float",
+         "value": 0.125
+      },
+      {
+         "name": "h_gnd",
+         "type": "float",
+         "value": 0.035
+      },
+      {
+         "name": "W_patch",
+         "type": "float",
+         "value": 5.4
+      },
+      {
+         "name": "L_patch",
+         "type": "float",
+         "value": 4.7
+      },
+      {
+         "name": "W_slot_h",
+         "type": "float",
+         "value": 2.64
+      },
+      {
+         "name": "t_slot_h",
+         "type": "float",
+         "value": 0.5
+      },
+      {
+         "name": "L_slot_v",
+         "type": "float",
+         "value": 2.4
+      },
+      {
+         "name": "t_slot_v",
+         "type": "float",
+         "value": 0.5
+      },
+      {
+         "name": "W_feed",
+         "type": "float",
+         "value": 0.28
+      },
+      {
+         "name": "W_notch",
+         "type": "float",
+         "value": 0.48
+      },
+      {
+         "name": "y_inset",
+         "type": "float",
+         "value": 0.45
+      }
+   ],
+   "outputVariables": []
+}

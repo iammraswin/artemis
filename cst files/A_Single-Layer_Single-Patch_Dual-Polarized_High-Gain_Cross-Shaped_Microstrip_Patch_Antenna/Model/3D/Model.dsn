@@ -1,20 +1,29 @@
-*** File Version: 17.00
+*** File Version: 21.00
 
 Number of ports: 1
-Portnames: 1
+Portnames: "1"
 Modenumbers: 1
+Porttypes: 3
 Portlabels: ""
 StaticSources:
 ThermalSources:
 FloquetPortNames:
 FloquetPortModes:
+SchematicPortNames:
+SchematicPortLabels:
 Terminals:
+StaticToReferenceTable:
+ThermalToReferenceTable:
 TerminalToReferenceTable:
+PortToReferenceTable: "1" "1'"
+FloquetToReferenceTable:
+SchematicToReferenceTable:
 StaticSourceGroups:
 ThermalSourceGroups:
 TerminalSourceGroups:
 PortSourceGroups:
 FloquetPortSourceGroups:
+SchematicPortSourceGroups:
 Number of frequency-points: 1
 Fmin: 2.000000e+09
 Fmax: 8.000000e+09
@@ -49,17 +58,6 @@ mon_nfSteps: ""
 *** endmonitor
 
 *** newmonitor
-monname: "farfield (f=8)"
-nmonfrequencies: 1
-monfrequencies: "8" 
-montype: 18
-mondomain: 1
-mon_fmin: ""
-mon_fmax: ""
-mon_nfSteps: ""
-*** endmonitor
-
-*** newmonitor
 monname: "farfield (broadband)"
 nmonfrequencies: 0
 monfrequencies: 
@@ -68,6 +66,17 @@ mondomain: 1
 mon_fmin: "2"
 mon_fmax: "8"
 mon_nfSteps: "21"
+*** endmonitor
+
+*** newmonitor
+monname: "farfield (f=8)"
+nmonfrequencies: 1
+monfrequencies: "8" 
+montype: 18
+mondomain: 1
+mon_fmin: ""
+mon_fmax: ""
+mon_nfSteps: ""
 *** endmonitor
 
 *** newmonitor

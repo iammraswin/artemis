@@ -99,7 +99,8 @@
       {
          "len": 1,
          "name": "3D\\Max Gain at selected Frequency",
-         "type": "float"
+         "type": "float",
+         "value": -0.0790503448490837
       }
    ]
 }
