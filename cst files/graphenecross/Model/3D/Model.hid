@@ -1,9 +1,5 @@
 20100312
 [start]hidden_objects
-[start]solids
-[start]component1:cross_bridge
-[end]component1:cross_bridge
-[end]solids
 [end]hidden_objects
 [start]draw_workplane
 false

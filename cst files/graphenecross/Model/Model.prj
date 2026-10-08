@@ -6,7 +6,7 @@
    "Last Solver Type Abb": "t",
    "Mesh Cells": "407,160",
    "Mesh Type": "Hexahedral",
-   "Modeler Unique ID": "5:graphenecross.cst?ebac7420a3e0d0158e7b67a59225587e?60056:numberofparameters=0:port=1>mode=1>zre=0>zim=0",
+   "Modeler Unique ID": "5:graphenecross.cst?01f25ebb671a15bd60778cef63fe379a?61116:numberofparameters=0:port=1>mode=1>zre=0>zim=0",
    "ProjectVersion": "'# MWS Version: Version 2024.1 - Oct 16 2023 - ACIS 33.0.1 -",
    "Results": "Time Domain: S-Parameter",
    "Version": "3"

@@ -1450,3 +1450,42 @@ MinDistributedComputingMemoryLimit "0"
 UseDistributedComputingSharedDirectory "False"
 OnlyConsider0D1DResultsForDC "False"
 
+'@ define material colour: Folder1/Aluminium_ground
+
+'[VERSION]2024.1|33.0.1|20231016[/VERSION]
+With Material 
+     .Name "Aluminium_ground"
+     .Folder "Folder1"
+     .Colour "0.752941", "0.752941", "0.752941" 
+     .Wireframe "False" 
+     .Reflection "False" 
+     .Allowoutline "True" 
+     .Transparentoutline "False" 
+     .Transparency "0" 
+     .ChangeColour 
+End With
+
+'@ define time domain solver acceleration
+
+'[VERSION]2024.1|33.0.1|20231016[/VERSION]
+With Solver 
+     .UseParallelization "True"
+     .MaximumNumberOfThreads "1024"
+     .MaximumNumberOfCPUDevices "4"
+     .RemoteCalculation "False"
+     .UseDistributedComputing "False"
+     .MaxNumberOfDistributedComputingPorts "64"
+     .DistributeMatrixCalculation "True"
+     .MPIParallelization "False"
+     .AutomaticMPI "False"
+     .ConsiderOnly0D1DResultsForMPI "False"
+     .HardwareAcceleration "True"
+     .MaximumNumberOfGPUs "8"
+End With
+UseDistributedComputingForParameters "False"
+MaxNumberOfDistributedComputingParameters "2"
+UseDistributedComputingMemorySetting "False"
+MinDistributedComputingMemoryLimit "0"
+UseDistributedComputingSharedDirectory "False"
+OnlyConsider0D1DResultsForDC "False"
+
