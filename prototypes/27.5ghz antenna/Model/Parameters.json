@@ -1,0 +1,45 @@
+{
+    "parameters": [
+        {
+            "expr": "8",
+            "name": "sw",
+            "value": "8"
+        },
+        {
+            "expr": "8",
+            "name": "sl",
+            "value": "8"
+        },
+        {
+            "expr": ".127",
+            "name": "t",
+            "value": ".127"
+        },
+        {
+            "expr": "2.96",
+            "name": "pw",
+            "value": "2.96"
+        },
+        {
+            "expr": "2.96",
+            "name": "pl",
+            "value": "2.96"
+        },
+        {
+            "expr": ".59",
+            "name": "nw",
+            "value": ".59"
+        },
+        {
+            "expr": ".78",
+            "name": "nl",
+            "value": ".78"
+        },
+        {
+            "expr": ".29",
+            "name": "fw",
+            "value": ".29"
+        }
+    ],
+    "version": 1
+}
