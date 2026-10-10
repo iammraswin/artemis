@@ -1,0 +1,28 @@
+{
+    "lastModifiedBy": {
+        "build": 20231016,
+        "major": 2024,
+        "patch": 1
+    },
+    "reports": [
+        {
+            "items": [
+                {
+                    "description": "",
+                    "module": "ModelerViewer",
+                    "name": "Components",
+                    "options": "{\"addOverlay\":true}",
+                    "screenshotFilepath": "21b02efc56554984bc2144d7a94a5411\\9cf89_7_6_f444_fbe60a7__0_f673b0.png",
+                    "sortkey": 0,
+                    "treePath": "{\"plotSettings\":\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\\n<RememberPlots version=\\\"20200930\\\">\\n  <ModelViewSettings name=\\\"\\\" workplane=\\\"1\\\">\\n    <ViewSettings axes=\\\"0\\\" bbox=\\\"1\\\" wireframe=\\\"0\\\" infotext=\\\"1\\\">\\n      <Camera matrix=\\\"0.866025388 -0.171010062 0.469846308 0 0 0.939692616 0.342020124 0 -0.5 -0.2961981 0.813797653 0 0 0 0 1\\\" center=\\\"-0.171366975 -0.342733949\\\" distance=\\\"196.790298\\\" scale=\\\"2.59561539\\\"/>\\n      <Cutplane active=\\\"0\\\" normal=\\\"1 0 0\\\" dist=\\\"0\\\" covermode=\\\"HIDE\\\"/>\\n    </ViewSettings>\\n  </ModelViewSettings>\\n</RememberPlots>\\n\",\"treePaths\":[\"Components\"]}",
+                    "uid": "9cf8957565f4442fbe60a75105f673b0",
+                    "vis3DFilepath": ""
+                }
+            ],
+            "name": "Report 1",
+            "pathName": "21b02efc56554984bc2144d7a94a5411",
+            "uid": "21b02efc56554984bc2144d7a94a5411"
+        }
+    ],
+    "version": 20200902
+}

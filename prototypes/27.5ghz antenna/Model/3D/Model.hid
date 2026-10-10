@@ -88,9 +88,7 @@ Solid.Delete "component1:notch"
 [start]command
 [end]command
 [start]content
-
 Solid.Delete "component1:feed"
-
 [end]content
 [start]recover_picks
 1
@@ -104,7 +102,6 @@ Solid.Delete "component1:feed"
 21
 [end]block_index
 [start]command
-
 '@ define port: 1
  (undo)
 [end]command

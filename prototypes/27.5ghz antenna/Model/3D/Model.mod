@@ -1031,3 +1031,31 @@ End With
 '[VERSION]2024.1|33.0.1|20231016[/VERSION]
 Solid.FastModelUpdate "False"
 
+'@ change solver type
+
+'[VERSION]2024.1|33.0.1|20231016[/VERSION]
+ChangeSolverType "HF Time Domain"
+
+'@ define time domain solver parameters
+
+'[VERSION]2024.1|33.0.1|20231016[/VERSION]
+Mesh.SetCreator "High Frequency" 
+
+With Solver 
+     .Method "Hexahedral"
+     .CalculationType "TD-S"
+     .StimulationPort "All"
+     .StimulationMode "All"
+     .SteadyStateLimit "-30"
+     .MeshAdaption "True"
+     .AutoNormImpedance "True"
+     .NormingImpedance "50"
+     .CalculateModesOnly "False"
+     .SParaSymmetry "False"
+     .StoreTDResultsInCache  "False"
+     .RunDiscretizerOnly "False"
+     .FullDeembedding "False"
+     .SuperimposePLWExcitation "False"
+     .UseSensitivityAnalysis "False"
+End With
+
