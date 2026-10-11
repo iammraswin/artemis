@@ -14,9 +14,9 @@
             </Ports>
         </Pins>
         <Image IconPosition="TopRight" FileName="../3D/Model.dib" Scale="AutoFit">
-            <Size Height="911" Width="1191"/>
+            <Size Height="256" Width="256"/>
         </Image>
-        <Pos X="100" Y="0"/>
+        <Pos X="100" Y="25"/>
         <ToolTip>CST MICROWAVE STUDIO schematic block MWSSCHEM1</ToolTip>
     </Block>
 </SchematicTopology>

@@ -4,9 +4,9 @@
    "Last Problem Type": "High Frequency",
    "Last Solver Type": "HF Time Domain",
    "Last Solver Type Abb": "t",
-   "Mesh Cells": "100,165",
+   "Mesh Cells": "136,512",
    "Mesh Type": "Hexahedral",
-   "Modeler Unique ID": "5:28.5ghz antenna1.cst?e532f078716bd8498999a82a2ca25635?11493:numberofparameters=0:port=1>mode=1>zre=50>zim=0",
+   "Modeler Unique ID": "5:28.5ghz antenna1.cst?0fdea6463e5a4a731d4389e84254a6ef?20472:numberofparameters=0:port=1>mode=1>zre=0>zim=0",
    "ProjectVersion": "'# MWS Version: Version 2024.1 - Oct 16 2023 - ACIS 33.0.1 -",
    "Results": "Time Domain: S-Parameter",
    "Version": "3"
