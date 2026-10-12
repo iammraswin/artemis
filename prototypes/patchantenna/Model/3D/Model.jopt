@@ -18,14 +18,14 @@
                 "Accuracy": "0.01"
             },
             "General Settings": {
-                "Algorithm Type": "Trust Region Framework",
                 "Data Storage Type": "None",
                 "Goal Summary Type": "Sum of all goals",
                 "Move Mesh": "False",
+                "Optimizer Type;": "Trust Region Framework",
                 "Start Active Solver": "True",
                 "Use Data Of Prev Calculations": "False"
             },
-            "Genetic Algorithm Settings": {
+            "Genetic ALgorithm Settings": {
                 "Generation Size": 32,
                 "Goal Function Level": "0.0",
                 "Initial Distribution": "Latin Hypercube Distribution",

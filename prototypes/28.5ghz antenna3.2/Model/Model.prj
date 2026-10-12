@@ -1,0 +1,21 @@
+[Version]
+2
+[ProjectVersion]
+'# MWS Version: Version 2021.1 - Nov 10 2020 - ACIS 30.0.1 -
+[Author]
+Aswin
+[Mesh Cells]
+129,402
+[Mesh Type]
+Hexahedral
+[Last Problem Type]
+High Frequency
+[Last Solver Type]
+HF Time Domain
+[Last Solver Type Abb]
+t
+[Results]
+Time Domain: S-Parameter
+[Modeler Unique ID]
+5:28.5ghz antenna3.2.cst?96d655f68b921a7456694b85e3f468d8?49673:numberofparameters=0:port=1>mode=1>zre=0>zim=0
+[Comment]
