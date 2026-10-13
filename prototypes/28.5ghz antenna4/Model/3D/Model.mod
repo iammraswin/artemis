@@ -1210,33 +1210,155 @@ With FarfieldPlot
      .StoreSettings
 End With
 
-'@ define brick: component1:corner1
+'@ define farfield monitor: farfield (f=29.5)
 
 '[VERSION]2021.1|30.0.1|20201110[/VERSION]
-With Brick
+With Monitor 
+     .Reset 
+     .Name "farfield (f=29.5)" 
+     .Domain "Frequency" 
+     .FieldType "Farfield" 
+     .MonitorValue "29.5" 
+     .ExportFarfieldSource "False" 
+     .UseSubvolume "False" 
+     .Coordinates "Structure" 
+     .SetSubvolume "-5", "5", "-6", "6", "-0.035", "0.75" 
+     .SetSubvolumeOffset "10", "10", "10", "10", "10", "10" 
+     .SetSubvolumeInflateWithOffset "False" 
+     .SetSubvolumeOffsetType "FractionOfWavelength" 
+     .EnableNearfieldCalculation "True" 
+     .Create 
+End With
+
+'@ farfield plot options
+
+'[VERSION]2021.1|30.0.1|20201110[/VERSION]
+With FarfieldPlot 
+     .Plottype "3D" 
+     .Vary "angle1" 
+     .Theta "90" 
+     .Phi "90" 
+     .Step "5" 
+     .Step2 "5" 
+     .SetLockSteps "True" 
+     .SetPlotRangeOnly "False" 
+     .SetThetaStart "0" 
+     .SetThetaEnd "180" 
+     .SetPhiStart "0" 
+     .SetPhiEnd "360" 
+     .SetTheta360 "False" 
+     .SymmetricRange "False" 
+     .SetTimeDomainFF "False" 
+     .SetFrequency "28.5" 
+     .SetTime "0" 
+     .SetColorByValue "True" 
+     .DrawStepLines "False" 
+     .DrawIsoLongitudeLatitudeLines "False" 
+     .ShowStructure "True" 
+     .ShowStructureProfile "True" 
+     .SetStructureTransparent "False" 
+     .SetFarfieldTransparent "True" 
+     .AspectRatio "Free" 
+     .ShowGridlines "True" 
+     .SetSpecials "enablepolarextralines" 
+     .SetPlotMode "Directivity" 
+     .Distance "1" 
+     .UseFarfieldApproximation "True" 
+     .IncludeUnitCellSidewalls "True" 
+     .SetScaleLinear "False" 
+     .SetLogRange "40" 
+     .SetLogNorm "0" 
+     .DBUnit "0" 
+     .SetMaxReferenceMode "abs" 
+     .EnableFixPlotMaximum "False" 
+     .SetFixPlotMaximumValue "1" 
+     .SetInverseAxialRatio "False" 
+     .SetAxesType "user" 
+     .SetAntennaType "directional_circular" 
+     .Phistart "1.000000e+00", "0.000000e+00", "0.000000e+00" 
+     .Thetastart "0.000000e+00", "0.000000e+00", "1.000000e+00" 
+     .PolarizationVector "0.000000e+00", "1.000000e+00", "0.000000e+00" 
+     .SetCoordinateSystemType "ludwig3" 
+     .SetAutomaticCoordinateSystem "True" 
+     .SetPolarizationType "Circular" 
+     .SlantAngle 0.000000e+00 
+     .Origin "bbox" 
+     .Userorigin "0.000000e+00", "0.000000e+00", "0.000000e+00" 
+     .SetUserDecouplingPlane "False" 
+     .UseDecouplingPlane "False" 
+     .DecouplingPlaneAxis "X" 
+     .DecouplingPlanePosition "0.000000e+00" 
+     .LossyGround "False" 
+     .GroundEpsilon "1" 
+     .GroundKappa "0" 
+     .EnablePhaseCenterCalculation "False" 
+     .SetPhaseCenterAngularLimit "3.000000e+01" 
+     .SetPhaseCenterComponent "boresight" 
+     .SetPhaseCenterPlane "both" 
+     .ShowPhaseCenter "True" 
+     .ClearCuts 
+     .AddCut "lateral", "0", "1"  
+     .AddCut "lateral", "90", "1"  
+     .AddCut "polar", "90", "1"  
+
+     .StoreSettings
+End With
+
+'@ define curve polygon: curve1:corner1
+
+'[VERSION]2021.1|30.0.1|20201110[/VERSION]
+With Polygon 
      .Reset 
      .Name "corner1" 
+     .Curve "curve1" 
+     .Point ".94", "1.39" 
+     .LineTo "1.39", "1.39" 
+     .LineTo "1.39", ".94" 
+     .LineTo ".94", "1.39" 
+     .Create 
+End With
+
+'@ define extrudeprofile: component1:solid1
+
+'[VERSION]2021.1|30.0.1|20201110[/VERSION]
+With ExtrudeCurve
+     .Reset 
+     .Name "solid1" 
      .Component "component1" 
-     .Material "Vacuum" 
-     .Xrange ".99", "1.39" 
-     .Yrange "0.99", "1.39" 
-     .Zrange "0.125", "0.125" 
+     .Material "Folder1/Aluminium_ground" 
+     .Thickness "-1" 
+     .Twistangle "0.0" 
+     .Taperangle "0.0" 
+     .DeleteProfile "True" 
+     .Curve "curve1:corner1" 
      .Create
 End With
 
-'@ define brick: component1:corner2
+'@ define extrude: component1:corner2
 
 '[VERSION]2021.1|30.0.1|20201110[/VERSION]
-With Brick
+With Extrude 
      .Reset 
      .Name "corner2" 
      .Component "component1" 
-     .Material "Vacuum" 
-     .Xrange "-1.39", "-.99" 
-     .Yrange "-1.39", "-.99" 
-     .Zrange "0.125", "0.125" 
-     .Create
+     .Material "Folder1/Aluminium_ground" 
+     .Mode "Pointlist" 
+     .Height ".125" 
+     .Twist "0.0" 
+     .Taper "0.0" 
+     .Origin "0.0", "0.0", "0.0" 
+     .Uvector "1.0", "0.0", "0.0" 
+     .Vvector "0.0", "1.0", "0.0" 
+     .Point "-.94", "-1.39" 
+     .LineTo "-1.39", "-1.39" 
+     .LineTo "-1.39", "-.94" 
+     .Create 
 End With
+
+'@ rename block: component1:solid1 to: component1:corner1
+
+'[VERSION]2021.1|30.0.1|20201110[/VERSION]
+Solid.Rename "component1:solid1", "corner1"
 
 '@ boolean subtract shapes: component1:patch, component1:corner1
 
@@ -1322,15 +1444,15 @@ With FarfieldPlot
      .StoreSettings
 End With
 
-'@ define farfield monitor: farfield (f=29.5)
+'@ define farfield monitor: farfield (f=29.23)
 
 '[VERSION]2021.1|30.0.1|20201110[/VERSION]
 With Monitor 
      .Reset 
-     .Name "farfield (f=29.5)" 
+     .Name "farfield (f=29.23)" 
      .Domain "Frequency" 
      .FieldType "Farfield" 
-     .MonitorValue "29.5" 
+     .MonitorValue "29.23" 
      .ExportFarfieldSource "False" 
      .UseSubvolume "False" 
      .Coordinates "Structure" 

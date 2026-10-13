@@ -1,0 +1,109 @@
+{
+   "execution": {
+      "classname": "SMAPowerByEmagHPCFrame",
+      "libname": "SMAPowerByEmagUI"
+   },
+   "inputVariables": [
+      {
+         "name": "f0",
+         "type": "float",
+         "value": 11.45
+      },
+      {
+         "name": "fmin",
+         "type": "float",
+         "value": 10.0
+      },
+      {
+         "name": "fmax",
+         "type": "float",
+         "value": 15.0
+      },
+      {
+         "name": "eps_r",
+         "type": "float",
+         "value": 4.03
+      },
+      {
+         "name": "tan_d",
+         "type": "float",
+         "value": 0.0027
+      },
+      {
+         "name": "h_sub",
+         "type": "float",
+         "value": 1.524
+      },
+      {
+         "name": "W_sub",
+         "type": "float",
+         "value": 24.0
+      },
+      {
+         "name": "L_sub",
+         "type": "float",
+         "value": 24.0
+      },
+      {
+         "name": "W_p",
+         "type": "float",
+         "value": 8.26
+      },
+      {
+         "name": "L_p",
+         "type": "float",
+         "value": 5.8
+      },
+      {
+         "name": "W_f",
+         "type": "float",
+         "value": 3.13
+      },
+      {
+         "name": "L_f",
+         "type": "float",
+         "value": 12.0
+      },
+      {
+         "name": "y0",
+         "type": "float",
+         "value": 1.9875983494835
+      },
+      {
+         "name": "g_notch",
+         "type": "float",
+         "value": 0.38875489434163
+      },
+      {
+         "name": "t_copper",
+         "type": "float",
+         "value": 0.035
+      },
+      {
+         "name": "t_graphene",
+         "type": "float",
+         "value": 1.36e-06
+      },
+      {
+         "name": "t_ground",
+         "type": "float",
+         "value": 0.035
+      },
+      {
+         "name": "port_k_x",
+         "type": "float",
+         "value": 3.0
+      },
+      {
+         "name": "port_k_z",
+         "type": "float",
+         "value": 5.0
+      },
+      {
+         "name": "mu_c",
+         "type": "float",
+         "value": 0.8
+      }
+   ],
+   "outputVariables": []
+}

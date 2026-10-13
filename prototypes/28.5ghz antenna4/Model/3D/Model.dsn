@@ -69,6 +69,17 @@ mon_nfSteps: ""
 *** endmonitor
 
 *** newmonitor
+monname: "farfield (f=29.23)"
+nmonfrequencies: 1
+monfrequencies: "29.23" 
+montype: 18
+mondomain: 1
+mon_fmin: ""
+mon_fmax: ""
+mon_nfSteps: ""
+*** endmonitor
+
+*** newmonitor
 monname: "farfield (f=29.5)"
 nmonfrequencies: 1
 monfrequencies: "29.5" 

@@ -3,7 +3,7 @@
 [end]hidden_objects
 [start]history_expert_mode
 [start]2026_10_12
-delete(15 16 17 18 19 22 );
+delete(15 16 17 18 19 20 21 22 23 24 27 );
 [end]2026_10_12
 [end]history_expert_mode
 [start]history_fast_undo
