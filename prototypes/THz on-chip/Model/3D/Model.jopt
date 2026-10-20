@@ -1,0 +1,196 @@
+{
+    "Optimizer": {
+        "Goals": null,
+        "Parameters": {
+            "Parameter List": [
+                {
+                    "Active": "False",
+                    "Anchors": "5",
+                    "Initial Value": "290.0",
+                    "Max Value": "319",
+                    "Min Value": "261",
+                    "Parameter Name": "fmax"
+                },
+                {
+                    "Active": "False",
+                    "Anchors": "5",
+                    "Initial Value": "220.0",
+                    "Max Value": "242",
+                    "Min Value": "198",
+                    "Parameter Name": "fmin"
+                },
+                {
+                    "Active": "False",
+                    "Anchors": "5",
+                    "Initial Value": "0.80",
+                    "Max Value": "0.88",
+                    "Min Value": "0.72",
+                    "Parameter Name": "port_h"
+                },
+                {
+                    "Active": "False",
+                    "Anchors": "5",
+                    "Initial Value": "0.24",
+                    "Max Value": "0.264",
+                    "Min Value": "0.216",
+                    "Parameter Name": "port_w"
+                },
+                {
+                    "Active": "False",
+                    "Anchors": "5",
+                    "Initial Value": "0.002",
+                    "Max Value": "0.0022",
+                    "Min Value": "0.0018",
+                    "Parameter Name": "t_metal"
+                },
+                {
+                    "Active": "False",
+                    "Anchors": "5",
+                    "Initial Value": "1.38",
+                    "Max Value": "1.518",
+                    "Min Value": "1.242",
+                    "Parameter Name": "W_gnd"
+                },
+                {
+                    "Active": "False",
+                    "Anchors": "5",
+                    "Initial Value": "1.25",
+                    "Max Value": "1.375",
+                    "Min Value": "1.125",
+                    "Parameter Name": "L_feed"
+                },
+                {
+                    "Active": "False",
+                    "Anchors": "5",
+                    "Initial Value": "0.06",
+                    "Max Value": "0.066",
+                    "Min Value": "0.054",
+                    "Parameter Name": "g_cpw"
+                },
+                {
+                    "Active": "False",
+                    "Anchors": "5",
+                    "Initial Value": "0.12",
+                    "Max Value": "0.132",
+                    "Min Value": "0.108",
+                    "Parameter Name": "W_feed"
+                },
+                {
+                    "Active": "False",
+                    "Anchors": "5",
+                    "Initial Value": "0.0000034",
+                    "Max Value": "3.74e-6",
+                    "Min Value": "3.06e-6",
+                    "Parameter Name": "t_patch"
+                },
+                {
+                    "Active": "False",
+                    "Anchors": "5",
+                    "Initial Value": "0.5",
+                    "Max Value": "0.55",
+                    "Min Value": "0.45",
+                    "Parameter Name": "L_patch"
+                },
+                {
+                    "Active": "False",
+                    "Anchors": "5",
+                    "Initial Value": "0.6",
+                    "Max Value": "0.66",
+                    "Min Value": "0.54",
+                    "Parameter Name": "W_patch"
+                },
+                {
+                    "Active": "False",
+                    "Anchors": "5",
+                    "Initial Value": "11.9",
+                    "Max Value": "13.09",
+                    "Min Value": "10.71",
+                    "Parameter Name": "eps_silicon"
+                },
+                {
+                    "Active": "False",
+                    "Anchors": "5",
+                    "Initial Value": "0.2",
+                    "Max Value": "0.22",
+                    "Min Value": "0.18",
+                    "Parameter Name": "h_sub"
+                },
+                {
+                    "Active": "False",
+                    "Anchors": "5",
+                    "Initial Value": "3.0",
+                    "Max Value": "3.3",
+                    "Min Value": "2.7",
+                    "Parameter Name": "L_sub"
+                },
+                {
+                    "Active": "False",
+                    "Anchors": "5",
+                    "Initial Value": "3.0",
+                    "Max Value": "3.3",
+                    "Min Value": "2.7",
+                    "Parameter Name": "W_sub"
+                }
+            ],
+            "Range Percentage": "10",
+            "Start From Current": "True"
+        },
+        "Settings": {
+            "CMAES Settings": {
+                "Maximal Iterations": 3000,
+                "Seed": 1,
+                "Sigma": "0.2",
+                "Use External Anchor": "True",
+                "Use Maximal Iterations": "True"
+            },
+            "Classic Powell Settings": {
+                "Accuracy": "0.01"
+            },
+            "General Settings": {
+                "Data Storage Type": "None",
+                "Goal Summary Type": "Sum of all goals",
+                "Move Mesh": "False",
+                "Optimizer Type;": "Trust Region Framework",
+                "Start Active Solver": "True",
+                "Use Data Of Prev Calculations": "False"
+            },
+            "Genetic ALgorithm Settings": {
+                "Generation Size": 32,
+                "Goal Function Level": "0.0",
+                "Initial Distribution": "Latin Hypercube Distribution",
+                "Interpolation": "No Interpolation",
+                "Maximal Iterations": 30,
+                "Mutation Rate": 60,
+                "Seed": 1
+            },
+            "Nelder Mead Simplex Settings": {
+                "Goal Function Level": "0.0",
+                "Initial Distribution": "Noisy Latin Hypercube Distribution",
+                "Maximal Iterations": 250,
+                "Min Simplex Size": "1e-6",
+                "Seed": 1,
+                "Use External Anchor": "True",
+                "Use Maximal Iterations": "False"
+            },
+            "Particle Swarm Settings": {
+                "Generation Size": 30,
+                "Goal Function Level": "0.0",
+                "Initial Distribution": "Latin Hypercube Distribution",
+                "Interpolation": "No Interpolation",
+                "Maximal Iterations": 15,
+                "Seed": 1
+            },
+            "Quasi Newton Settings": {
+                "Refinements": "1"
+            },
+            "Trust Region Settings": {
+                "Domain Accuracy": "0.01",
+                "Finite Differences Delta": "Automatic",
+                "Maximal Iterations": 500,
+                "Sigma": "0.2",
+                "Use Maximal Iterations": "False"
+            }
+        },
+        "Version": 1
+    }
+}

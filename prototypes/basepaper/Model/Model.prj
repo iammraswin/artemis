@@ -1,0 +1,21 @@
+[Version]
+2
+[ProjectVersion]
+'# MWS Version: Version 2021.1 - Nov 10 2020 - ACIS 30.0.1 -
+[Author]
+Aswin
+[Mesh Cells]
+210,319
+[Mesh Type]
+Tetrahedral
+[Last Problem Type]
+High Frequency
+[Last Solver Type]
+HF Frequency Domain
+[Last Solver Type Abb]
+f
+[Results]
+Frequency Domain: S-Parameter
+[Modeler Unique ID]
+5:basepaper.cst?2db524041c5ab54e287f73eb5b696092?20549:numberofparameters=13:port=1>mode=1>zre=50>zim=0:::l_feed?l_gnd?l_patch?l_sub?sm?w_feed?w_patch?w_sub?g_cpw?h_sub?port_h?port_w?t_metal
+[Comment]

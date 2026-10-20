@@ -1,0 +1,89 @@
+{
+   "execution": {
+      "classname": "SMAPowerByEmagHPCFrame",
+      "libname": "SMAPowerByEmagUI"
+   },
+   "inputVariables": [
+      {
+         "name": "W_sub",
+         "type": "float",
+         "value": 3.0
+      },
+      {
+         "name": "L_sub",
+         "type": "float",
+         "value": 3.0
+      },
+      {
+         "name": "h_sub",
+         "type": "float",
+         "value": 0.2
+      },
+      {
+         "name": "eps_silicon",
+         "type": "float",
+         "value": 11.9
+      },
+      {
+         "name": "W_patch",
+         "type": "float",
+         "value": 0.6
+      },
+      {
+         "name": "L_patch",
+         "type": "float",
+         "value": 0.5
+      },
+      {
+         "name": "t_patch",
+         "type": "float",
+         "value": 3.4e-06
+      },
+      {
+         "name": "W_feed",
+         "type": "float",
+         "value": 0.12
+      },
+      {
+         "name": "g_cpw",
+         "type": "float",
+         "value": 0.06
+      },
+      {
+         "name": "L_feed",
+         "type": "float",
+         "value": 1.25
+      },
+      {
+         "name": "W_gnd",
+         "type": "float",
+         "value": 1.38
+      },
+      {
+         "name": "t_metal",
+         "type": "float",
+         "value": 0.002
+      },
+      {
+         "name": "port_w",
+         "type": "float",
+         "value": 0.24
+      },
+      {
+         "name": "port_h",
+         "type": "float",
+         "value": 0.8
+      },
+      {
+         "name": "fmin",
+         "type": "float",
+         "value": 220.0
+      },
+      {
+         "name": "fmax",
+         "type": "float",
+         "value": 290.0
+      }
+   ],
+   "outputVariables": []
+}

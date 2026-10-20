@@ -1,0 +1,101 @@
+{
+    "parameters": [
+        {
+            "descr": "Conductivity S/m",
+            "expr": "2.0e+06",
+            "name": "Sm",
+            "value": "2.0e+06"
+        },
+        {
+            "expr": "3.0",
+            "name": "W_sub",
+            "value": "3.0"
+        },
+        {
+            "expr": "3.0",
+            "name": "L_sub",
+            "value": "3.0"
+        },
+        {
+            "expr": "0.2",
+            "name": "h_sub",
+            "value": "0.2"
+        },
+        {
+            "expr": "11.9",
+            "name": "eps_silicon",
+            "value": "11.9"
+        },
+        {
+            "expr": "0.004",
+            "name": "tanD_silicon",
+            "value": "0.004"
+        },
+        {
+            "expr": "0.63049023292837",
+            "name": "W_patch",
+            "value": "0.63049023292837"
+        },
+        {
+            "expr": "0.46924666675116",
+            "name": "L_patch",
+            "value": "0.46924666675116"
+        },
+        {
+            "expr": "0.0000034",
+            "name": "t_patch",
+            "value": "0.0000034"
+        },
+        {
+            "expr": "0.095486099194935",
+            "name": "W_feed",
+            "value": "0.095486099194935"
+        },
+        {
+            "expr": "0.06",
+            "name": "g_cpw",
+            "value": "0.06"
+        },
+        {
+            "expr": "1.25",
+            "name": "L_feed",
+            "value": "1.25"
+        },
+        {
+            "expr": "0.002",
+            "name": "t_metal",
+            "value": "0.002"
+        },
+        {
+            "expr": "200000",
+            "name": "sigma_graphene",
+            "value": "200000"
+        },
+        {
+            "expr": "0.24",
+            "name": "port_w",
+            "value": "0.24"
+        },
+        {
+            "expr": "0.80",
+            "name": "port_h",
+            "value": "0.80"
+        },
+        {
+            "expr": "220.0",
+            "name": "fmin",
+            "value": "220.0"
+        },
+        {
+            "expr": "290.0",
+            "name": "fmax",
+            "value": "290.0"
+        },
+        {
+            "expr": "1.1556699668775",
+            "name": "L_gnd",
+            "value": "1.1556699668775"
+        }
+    ],
+    "version": 1
+}
