@@ -58,9 +58,9 @@ mon_nfSteps: ""
 *** endmonitor
 
 *** newmonitor
-monname: "farfield (f=247)"
+monname: "farfield (f=255)"
 nmonfrequencies: 1
-monfrequencies: "247" 
+monfrequencies: "255" 
 montype: 18
 mondomain: 1
 mon_fmin: ""
@@ -69,9 +69,20 @@ mon_nfSteps: ""
 *** endmonitor
 
 *** newmonitor
-monname: "farfield (f=255)"
+monname: "farfield (f=290)"
 nmonfrequencies: 1
-monfrequencies: "255" 
+monfrequencies: "290" 
+montype: 18
+mondomain: 1
+mon_fmin: ""
+mon_fmax: ""
+mon_nfSteps: ""
+*** endmonitor
+
+*** newmonitor
+monname: "farfield (f=247)"
+nmonfrequencies: 1
+monfrequencies: "247" 
 montype: 18
 mondomain: 1
 mon_fmin: ""
@@ -102,14 +113,47 @@ mon_nfSteps: ""
 *** endmonitor
 
 *** newmonitor
-monname: "farfield (f=290)"
+monname: "farfield (f=246.5)"
 nmonfrequencies: 1
-monfrequencies: "290" 
+monfrequencies: "246.5" 
 montype: 18
 mondomain: 1
 mon_fmin: ""
 mon_fmax: ""
 mon_nfSteps: ""
+*** endmonitor
+
+*** newmonitor
+monname: "farfield (f= 268.5)"
+nmonfrequencies: 1
+monfrequencies: "268.5" 
+montype: 18
+mondomain: 1
+mon_fmin: ""
+mon_fmax: ""
+mon_nfSteps: ""
+*** endmonitor
+
+*** newmonitor
+monname: "farfield (f= 270.5)"
+nmonfrequencies: 1
+monfrequencies: "270.5" 
+montype: 18
+mondomain: 1
+mon_fmin: ""
+mon_fmax: ""
+mon_nfSteps: ""
+*** endmonitor
+
+*** newmonitor
+monname: "farfield (broadband)"
+nmonfrequencies: 0
+monfrequencies: 
+montype: 18
+mondomain: 1
+mon_fmin: "220"
+mon_fmax: "290"
+mon_nfSteps: "21"
 *** endmonitor
 
 *** newmonitor

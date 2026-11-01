@@ -5,7 +5,7 @@
 [Author]
 Aswin
 [Mesh Cells]
-210,319
+265,235
 [Mesh Type]
 Tetrahedral
 [Last Problem Type]
@@ -17,5 +17,5 @@ f
 [Results]
 Frequency Domain: S-Parameter
 [Modeler Unique ID]
-5:basepaper.cst?2db524041c5ab54e287f73eb5b696092?20549:numberofparameters=13:port=1>mode=1>zre=50>zim=0:::l_feed?l_gnd?l_patch?l_sub?sm?w_feed?w_patch?w_sub?g_cpw?h_sub?port_h?port_w?t_metal
+5:basepaper.cst?81dc6220f1b1373827228a26ca47ada5?25247:numberofparameters=13:port=1>mode=1>zre=50>zim=0:::l_feed?l_gnd?l_patch?l_sub?sm?w_feed?w_patch?w_sub?g_cpw?h_sub?port_h?port_w?t_metal
 [Comment]
