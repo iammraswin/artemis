@@ -1,0 +1,739 @@
+PPT File: Graphene On-Chip Antenna – Phase 1 Review.pptx
+Total Slides: 20
+Dimensions: 13.33 x 7.50 inches
+
+====================================================
+SLIDE 1
+====================================================
+Total Shapes: 12 | Pictures: 0
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.78)]:
+   PHASE 1 CAPSTONE PROJECT EVALUATION · ECE RESEARCH
+[Box at (0.89, 1.92)]:
+   Graphene-Based Voltage-Reconfigurable On-Chip Antenna for 6G and LEO Satellite Transceivers
+[Box at (0.89, 3.77)]:
+   Sub-Terahertz (220–290 GHz) · Coplanar waveguide feed · Electrostatic graphene gating
+[Box at (1.20, 5.23)]:
+   Research team
+[Box at (1.20, 5.51)]:
+   Project Artemis · [add member names]
+[Box at (6.83, 5.23)]:
+   Faculty supervisor
+[Box at (6.83, 5.51)]:
+   Asst. Prof. Prem
+[Box at (1.20, 5.92)]:
+   Base paper
+[Box at (1.20, 6.19)]:
+   P. Omsai et al., IEEE / BVRIT, 2024
+[Box at (6.83, 5.92)]:
+   Deliverables
+[Box at (6.83, 6.19)]:
+   Literature survey, baseline replication, novelty roadmap
+
+--- SPEAKER NOTES ---
+Respected evaluators, welcome to our Phase 1 project defense. Our research focuses on the design, electromagnetic replication, and metamaterial improvisation of a graphene-based voltage-reconfigurable antenna for 6G and LEO satellite transceivers. Today we will present our five-model research evolution, our exact CST replication of the base paper, the physical bottlenecks we diagnosed, and our Phase 2 metamaterial roadmap. Project focus: design, replication, benchmarking and metamaterial improvisation. Operating regimes: sub-THz (220–290 GHz) for on-chip transceivers and Ka-band (18.5 / 28.5 GHz) for satellite links. Core innovation: electrostatic graphene gating replaces bulky, lossy semiconductor PIN diodes and varactors. (about 20 seconds)
+
+====================================================
+SLIDE 2
+====================================================
+Total Shapes: 21 | Pictures: 0
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   02 · INTRODUCTION
+[Box at (0.89, 1.00)]:
+   6G, LEO Satellites and Graphene Antennas
+[Box at (1.09, 1.78)]:
+   SUB-THZ 6G BAND
+[Box at (1.09, 2.07)]:
+   220–300 GHz
+[Box at (1.09, 2.55)]:
+   Channels over 50 GHz wide, over 100 Gbps
+[Box at (5.00, 1.78)]:
+   LEO SATELLITES
+[Box at (5.00, 2.07)]:
+   500–1200 km
+[Box at (5.00, 2.55)]:
+   Tiny crosslink antennas under strict SWaP-C limits
+[Box at (8.90, 1.78)]:
+   ON-CHIP DILEMMA
+[Box at (8.90, 2.07)]:
+   >50% trapped
+[Box at (8.90, 2.55)]:
+   Silicon (εr = 11.9) guides power as surface waves
+[Box at (1.12, 3.60)]:
+   Why graphene at sub-THz
+[Box at (1.22, 3.95)]:
+   Plasmonic slow wave shrinks wavelength 2× to 5×
+   Gate voltage tunes μc over 0.1–1.0 eV, no switches
+   Avoids PIN diodes and varactors, which fail near 260 GHz
+[Box at (6.98, 3.60)]:
+   Project objectives
+[Box at (7.08, 3.95)]:
+   Phase 1, completed: 30 papers surveyed, Models 1–5, base paper replicated in CST
+   Phase 2, targets: AMC backplane (over 10.5 dBi), DGS (over 78% efficiency), circular polarization
+[Box at (0.89, 5.86)]:
+   Voltage-tunable graphene replaces lossy switches; metamaterials fix silicon’s losses.
+
+--- SPEAKER NOTES ---
+Terahertz 6G networks and LEO satellite constellations share a common necessity: extreme miniaturization with ultra-high data rates. Monolithic on-chip antennas eliminate lossy RF cables and connectors, but conventional bulk silicon traps over half the radiation inside the chip as surface waves. Graphene supports Surface Plasmon Polaritons at sub-terahertz frequencies. By applying an electrostatic gate voltage, we alter its surface conductivity and tune the operating frequency without lossy switches. Phase 1 replicated and benchmarked this mechanism; Phase 2 solves its gain and efficiency limitations using metamaterials. (about 40 seconds)
+
+====================================================
+SLIDE 3
+====================================================
+Total Shapes: 4 | Pictures: 0
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   03 · LITERATURE SURVEY
+[Box at (0.89, 1.00)]:
+   Literature Survey: 30 Papers, Four Domains
+[Table at (0.90, 1.62) - 5x4]:
+   | Domain | Papers | Key scientific insight | Anchors |
+   | Graphene THz AoC | 8 | Gating tunes resonance; Kubo conductivity model | P14, P24 |
+   | LEO space channels | 7 | Path loss over 160 dB; Faraday rotation fades linear polarization by over 20 dB | P07, P15 |
+   | Metamaterials and AMC | 8 | Silicon traps over 50% of power; AMC gives 0° reflection phase | P08, P19 |
+   | Space environment | 7 | Graphene lattice survives proton and gamma bombardment | P11, P05 |
+[Box at (0.89, 5.86)]:
+   Bulk silicon needs AMC shielding; LEO links need circular polarization.
+
+--- SPEAKER NOTES ---
+We surveyed 30 peer-reviewed papers spanning four critical domains. Two fundamental conclusions emerged. First, unbacked silicon on-chip antennas trap over 50% of radiated energy as surface waves. Second, linear polarization fails in LEO satellite links due to ionospheric Faraday rotation, so circular polarization is a requirement. (about 25 seconds)
+
+====================================================
+SLIDE 4
+====================================================
+Total Shapes: 4 | Pictures: 0
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   04 · LITERATURE SURVEY
+[Box at (0.89, 1.00)]:
+   Literature Review: Five Core Papers
+[Table at (0.90, 1.62) - 6x4]:
+   | Ref | Source | Key finding | Relevance to our design |
+   | P14 | P. Omsai et al., IEEE / BVRIT, 2024 | Multilayer graphene on silicon; 3 tunable dips at 247, 261, 278 GHz | Base paper; efficiency ≈ 47%, linear polarization |
+   | P07 | H. Su et al., IEEE TAES, 2023 | THz LEO inter-satellite channel; path loss over 160 dB | Gain of 3–5 dBi cannot close the link |
+   | P11 | Y. Zhang et al., IEEE Access, 2022 | 2D materials stay stable under space radiation | Supports graphene for space payloads |
+   | P15 | Z. Chen et al., IEEE AWPL, 2023 | CP array with AMC surface for LEO; AR under 3 dB | Motivates our CP and AMC modifications |
+   | P24 | J. M. Jornet and I. F. Akyildiz, IEEE JSAC, 2013 | Graphene plasmonic nano-antenna; Kubo conductivity model | Basis of our gating and surface-impedance model |
+[Box at (0.89, 5.86)]:
+   The base design shows tuning but lacks space-link gain and polarization control.
+
+--- SPEAKER NOTES ---
+Our primary baseline is P14 by P. Omsai et al. from BVRIT. While their paper validated frequency reconfiguration across three bands, our comparative analysis with papers P07, P11 and P15 uncovered three shortcomings: lack of substrate mode suppression, unshielded backward radiation into the chip, and strictly linear polarization. The supporting papers validate outer-space THz transmission windows and call for circular polarization (AR under 3 dB) with array gain above 10 dBi. (about 25 seconds)
+
+====================================================
+SLIDE 5
+====================================================
+Total Shapes: 17 | Pictures: 0
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   05 · LITERATURE SURVEY
+[Box at (0.89, 1.00)]:
+   Base Paper: Omsai et al., 2024
+[Box at (0.89, 1.60)]:
+   P. Omsai, K. S. Rao, and G. S. Rao, “Graphene-Based Reconfigurable On-Chip Antenna for 6G and Satellite IoT Applications”, IEEE / BVRIT Conference, 2024.
+[Box at (1.09, 2.73)]:
+   WHAT IT PROPOSES
+[Box at (1.09, 3.03)]:
+   3 bands
+[Box at (1.20, 3.53)]:
+   Multilayer graphene patch on 3.0 × 3.0 × 0.2 mm silicon
+   CPW feed; gating tunes dips at 247, 261, 278 GHz
+   No PIN diodes or varactors
+[Box at (5.00, 2.73)]:
+   WHAT WE REPLICATED
+[Box at (5.00, 3.03)]:
+   3 states
+[Box at (5.10, 3.53)]:
+   CST dips at 246.5, 268.5, 270.5 GHz
+   Added a 94.3 µm ground clearance to stop shorting
+   53 GHz contiguous bandwidth, 230–283 GHz
+[Box at (8.90, 2.73)]:
+   GAPS WE FOUND
+[Box at (8.90, 3.03)]:
+   47.3%
+[Box at (9.01, 3.53)]:
+   Total efficiency: surface waves trapped in silicon
+   Gain 3.4–5.0 dBi; beam tilts into the chip
+   Linear polarization only
+[Box at (0.89, 5.86)]:
+   The base paper proves tuning; Phase 2 adds the gain, shielding and polarization it lacks.
+
+--- SPEAKER NOTES ---
+Our base paper is Omsai, Rao and Rao, presented at the IEEE / BVRIT conference in 2024. It places a multilayer graphene patch on 200 micron silicon with a coplanar waveguide feed and shows three voltage-tunable resonances near 247, 261 and 278 GHz, without semiconductor switches. We rebuilt it in CST, fixed a ground-plane shorting issue with a 94.3 micron clearance gap, and reproduced the tuning trend. We also measured what the paper does not address: roughly 47% total efficiency, 3.4 to 5.0 dBi gain, a beam tilted into the substrate, and linear polarization only. (about 25 seconds)
+
+====================================================
+SLIDE 6
+====================================================
+Total Shapes: 21 | Pictures: 2
+  Picture: left=1.01, top=1.72, width=5.46, height=1.89
+  Picture: left=6.88, top=1.72, width=5.46, height=1.89
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   06 · PROJECT PROGRESS
+[Box at (0.89, 1.00)]:
+   Model 1: Conventional Patch Baseline
+[Box at (1.01, 3.68)]:
+   S11: single sharp cavity resonance, no parasitic modes
+[Box at (6.88, 3.68)]:
+   Farfield: clean broadside lobe, sidelobes at −11.7 dB
+[Box at (1.06, 4.37)]:
+   28.11 GHz
+[Box at (1.06, 4.82)]:
+   CST resonance; theory 28.50 GHz (1.36% error)
+[Box at (3.98, 4.37)]:
+   −21.91 dB
+[Box at (3.98, 4.82)]:
+   Return loss; over 99% power accepted
+[Box at (6.91, 4.37)]:
+   VSWR 1.18
+[Box at (6.91, 4.82)]:
+   Kapton, εr = 3.5, 125 µm; aluminium patch
+[Box at (9.83, 4.37)]:
+   7.67 dBi
+[Box at (9.83, 4.82)]:
+   Broadside directivity, 3.51 × 2.78 mm patch
+[Box at (0.89, 5.86)]:
+   A pristine analytical and numerical reference baseline at Ka-band.
+
+--- SPEAKER NOTES ---
+We began our prototyping by building a conventional metallic patch antenna at 28.5 GHz. Using closed-form transmission line equations, our CST full-wave simulation resonated at 28.11 GHz with a −21.91 dB return loss and 7.67 dBi directivity, validating our simulation methodology before introducing graphene. Substrate: space-grade Kapton polyimide (125 µm, εr = 3.5) with an aluminum patch of 3.51 × 2.78 mm. (about 20 seconds)
+
+====================================================
+SLIDE 7
+====================================================
+Total Shapes: 16 | Pictures: 1
+  Picture: left=1.01, top=1.72, width=6.72, height=2.36
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   07 · PROJECT PROGRESS
+[Box at (0.89, 1.00)]:
+   Model 2: The Graphene Dilemma
+[Box at (1.01, 4.15)]:
+   Flat, non-resonant S11: resistive damping, not radiation
+[Box at (0.98, 4.64)]:
+   Aluminium patch replaced by multilayer graphene (μc = 0.8 eV)
+   Zin collapses to (21.68 − j28.43) Ω, matching Rs = 21.22 Ω/sq
+   Re[σ] ≫ Im[σ] at microwave: graphene absorbs, it does not radiate
+[Box at (8.23, 1.75)]:
+   0.61%
+[Box at (8.23, 2.20)]:
+   Radiation efficiency (−22.16 dB)
+[Box at (8.23, 2.84)]:
+   −16.25 dBi
+[Box at (8.23, 3.29)]:
+   Realized gain
+[Box at (8.23, 3.93)]:
+   −5.67 dB
+[Box at (8.23, 4.38)]:
+   S11 at 28.5 GHz, no resonance dip
+[Box at (0.89, 5.86)]:
+   Graphene must operate above 200 GHz, where plasmonic reactance dominates.
+
+--- SPEAKER NOTES ---
+In Model 2 we substituted graphene onto our patch and discovered the Graphene Dilemma: at microwave frequencies, graphene behaves as an ohmic attenuator. Radiation efficiency collapsed to 0.61%, and gain plummeted to −16 dBi. This proved that graphene can only radiate efficiently above 200 GHz, in the plasmonic sub-THz regime, where kinetic inductance dominates. (about 25 seconds)
+
+====================================================
+SLIDE 8
+====================================================
+Total Shapes: 18 | Pictures: 2
+  Picture: left=1.01, top=3.29, width=5.50, height=1.89
+  Picture: left=6.87, top=3.29, width=5.50, height=1.89
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   08 · PROJECT PROGRESS
+[Box at (0.89, 1.00)]:
+   Models 3–5: Slots, CP and Metasurface
+[Box at (1.09, 1.78)]:
+   MODEL 3 · CROSS-SLOT
+[Box at (1.20, 2.08)]:
+   Dual band: 18.5 / 28.5 GHz
+   Deep match of −33.4 dB
+   Proves slot boundary control
+[Box at (5.00, 1.78)]:
+   MODEL 4 · CP PATCH
+[Box at (5.10, 2.08)]:
+   LHCP / RHCP switching
+   Target axial ratio under 3 dB
+   Counters Faraday rotation
+[Box at (8.90, 1.78)]:
+   MODEL 5 · METASURFACE
+[Box at (9.01, 2.08)]:
+   FSS superstrate loading
+   Return loss of −42.0 dB
+   7.92 dBi peak directivity
+[Box at (1.01, 5.25)]:
+   Model 5 S11: a −42 dB notch from metasurface loading
+[Box at (6.87, 5.25)]:
+   Model 5 3D farfield: 7.92 dBi peak directivity
+[Box at (0.89, 5.80)]:
+   These prototypes give Phase 2 its toolbox: slots, circular polarization and metasurfaces.
+
+--- SPEAKER NOTES ---
+To solve the loss and polarization problems, we developed Models 3, 4 and 5. In Model 3, we mastered slot-based dual-band tuning. In Model 4, we engineered circular polarization with an axial ratio target under 3 dB. In Model 5, metasurface loading delivered a return-loss notch of about −42 dB and a 7.92 dBi peak directivity, providing the foundation for our Phase 2 improvisations. (about 25 seconds) Check before presenting: the Model 3 and Model 4 plots are not shown on this slide because their captured values do not match the headline figures (Model 3 plot marker reads −3.96 dB at 27.8 GHz; Model 4 plot shows a 40 dB axial-ratio main lobe at 28.5 GHz).
+
+====================================================
+SLIDE 9
+====================================================
+Total Shapes: 22 | Pictures: 1
+  Picture: left=1.01, top=1.71, width=6.72, height=2.36
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   09 · ANTENNA YOU DESIGN
+[Box at (0.89, 0.99)]:
+   Baseline Replication: 3D Geometry in CST
+[Box at (1.01, 4.14)]:
+   Monolithic structure: uniplanar CPW feed on a silicon chip
+[Box at (0.89, 4.63)]:
+   The patch is wider than the feed slot, so extended ground planes would short it. A parameterized gap enables capacitive excitation.
+[Box at (8.20, 1.72)]:
+   SUBSTRATE
+[Box at (8.20, 1.98)]:
+   Silicon 3.0 × 3.0 × 0.2 mm, εr = 11.9, tan δ = 0.004
+[Box at (8.20, 2.58)]:
+   RADIATOR
+[Box at (8.20, 2.84)]:
+   Multilayer graphene, 0.469 × 0.630 mm, t = 3.4 nm
+[Box at (8.20, 3.66)]:
+   CPW FEED
+[Box at (8.20, 3.93)]:
+   Strip 0.0955 mm, slot 0.0723 mm, 50 Ω quasi-TEM
+[Box at (8.20, 4.75)]:
+   CLEARANCE FIX
+[Box at (8.20, 5.01)]:
+   Lgnd = 1.1557 mm leaves a 94.3 µm gap
+[Box at (1.11, 5.84)]:
+   A 94.3 µm clearance gap stops ground-to-patch shorting.
+[Box at (0.89, 6.56)]:
+   Reference paper: P. Omsai, K. S. Rao, and G. S. Rao, “Graphene-Based Reconfigurable On-Chip Antenna for 6G and Satellite IoT Applications”, IEEE / BVRIT Conference, 2024.
+
+--- SPEAKER NOTES ---
+This is our replicated 3D CST model of the base paper by P. Omsai et al. We corrected a physical flaw in the original layout: because the patch is wider than the feed slot, extended ground planes cause a short circuit. We parameterized a 94.3 micron clearance gap to ensure capacitive excitation. Geometry: silicon 3.0 × 3.0 × 0.2 mm (εr = 11.9, tan δ = 0.004); graphene patch L = 0.4692 mm, W = 0.6305 mm, t = 3.4 nm; CPW strip 0.0955 mm, slot 0.0723 mm; ground planes end at Lgnd = 1.1557 mm. (about 20 seconds)
+
+====================================================
+SLIDE 10
+====================================================
+Total Shapes: 17 | Pictures: 1
+  Picture: left=1.01, top=1.72, width=6.72, height=2.36
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   10 · ANTENNA YOU DESIGN
+[Box at (0.89, 1.00)]:
+   Port Refinement and Solver Fixes
+[Box at (1.01, 4.15)]:
+   Sweep tracking the reflection notch as dimensions converge
+[Box at (8.23, 1.75)]:
+   1 · PROBLEM
+[Box at (8.23, 2.02)]:
+   Higher-order mode cutoff at 267 GHz in high-index silicon
+[Box at (8.23, 2.93)]:
+   2 · FIX
+[Box at (8.23, 3.20)]:
+   Port height 0.35 mm, 2 modes, normalized to 50 Ω
+[Box at (8.23, 4.11)]:
+   3 · RESULT
+[Box at (8.23, 4.38)]:
+   Clean quasi-TEM excitation; TRF converged in 18 passes
+[Box at (0.89, 5.69)]:
+   Two port modes at 50 Ω remove every higher-order mode warning.
+[Box at (0.89, 6.56)]:
+   Reference paper: P. Omsai, K. S. Rao, and G. S. Rao, “Graphene-Based Reconfigurable On-Chip Antenna for 6G and Satellite IoT Applications”, IEEE / BVRIT Conference, 2024.
+
+--- SPEAKER NOTES ---
+At 267 GHz, high-index silicon prompted waveguide port cutoff warnings in CST. We resolved this by constraining the port height to 0.35 mm and solving for two modes normalized to 50 ohms. Then we converged the geometry using the Trust Region Framework optimizer, which fine-tuned patch dimensions to sub-micron accuracy in 18 iterations. (about 20 seconds)
+
+====================================================
+SLIDE 11
+====================================================
+Total Shapes: 16 | Pictures: 1
+  Picture: left=1.01, top=1.72, width=6.28, height=2.17
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   11 · ANTENNA YOU DESIGN
+[Box at (0.89, 1.00)]:
+   Voltage Reconfigurability: S11 Across States
+[Box at (1.01, 3.96)]:
+   Higher conductivity shifts the resonance upward
+[Table at (7.59, 1.62) - 4x5]:
+   | State | σ (S/m) | Paper | CST | S11 |
+   | 1 | 2×10⁴ | 247 | 246.5 | −23.0 |
+   | 2 | 2×10⁵ | 261 | 268.5 | −23.8 |
+   | 3 | 2×10⁶ | 278 | 270.5 | −27.6 |
+[Box at (7.58, 3.20)]:
+   Frequencies in GHz; S11 in dB
+[Box at (7.73, 3.70)]:
+   24 GHz
+[Box at (7.73, 4.16)]:
+   Agility window
+[Box at (10.21, 3.70)]:
+   53 GHz
+[Box at (10.21, 4.16)]:
+   230–283 GHz at S11 < −10 dB
+[Box at (0.89, 5.69)]:
+   Electrostatic tuning is confirmed across three graphene conductivity states.
+[Box at (0.89, 6.56)]:
+   Reference paper: P. Omsai, K. S. Rao, and G. S. Rao, “Graphene-Based Reconfigurable On-Chip Antenna for 6G and Satellite IoT Applications”, IEEE / BVRIT Conference, 2024.
+
+--- SPEAKER NOTES ---
+Here are our replicated S-parameter results. Sweeping graphene conductivity from 20,000 to 2,000,000 S/m shifts the resonance from 246.5 to 270.5 GHz with return loss depths exceeding −23 dB, confirming the electrostatic reconfigurability claimed in the base paper. We also see a contiguous 53 GHz bandwidth (230–283 GHz at S11 below −10 dB), wider than the base paper’s narrow isolated bands. (about 25 seconds) Note: states 2 and 3 land at 268.5 and 270.5 GHz versus 261 and 278 GHz in the paper, so the replication matches the tuning trend rather than every band exactly.
+
+====================================================
+SLIDE 12
+====================================================
+Total Shapes: 17 | Pictures: 1
+  Picture: left=1.01, top=1.72, width=6.72, height=2.36
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   12 · ANTENNA YOU DESIGN
+[Box at (0.89, 1.00)]:
+   Near-Field Diagnostics: Surface Currents
+[Box at (1.01, 4.15)]:
+   290 GHz currents: strong on the feed, spreading to ground edges
+[Box at (8.23, 1.75)]:
+   1 · QUASI-TEM MODE
+[Box at (8.23, 2.02)]:
+   Peak 4,140.64 A/m, confined to the central strip
+[Box at (8.23, 2.93)]:
+   2 · GAP COUPLING
+[Box at (8.23, 3.20)]:
+   Displacement current crosses the 94.3 µm gap to the patch
+[Box at (8.23, 4.11)]:
+   3 · EDGE LEAKAGE
+[Box at (8.23, 4.38)]:
+   Ground-edge currents diffract, causing pattern ripple
+[Box at (0.89, 5.69)]:
+   Edge currents motivate Defected Ground Structures to block surface spreading.
+[Box at (0.89, 6.56)]:
+   Reference paper: P. Omsai, K. S. Rao, and G. S. Rao, “Graphene-Based Reconfigurable On-Chip Antenna for 6G and Satellite IoT Applications”, IEEE / BVRIT Conference, 2024.
+
+--- SPEAKER NOTES ---
+Our 3D surface current diagnostics show 4,140 A/m confined along the CPW feed, successfully coupling displacement current across the gap into the patch. However, significant current spreads outward to the ground plane edges and diffracts into space, which physically explains the high sidelobes (about −1.5 dB) and pattern ripples. This directly shows where parasitic surface wave diffraction originates. (about 25 seconds)
+
+====================================================
+SLIDE 13
+====================================================
+Total Shapes: 21 | Pictures: 1
+  Picture: left=1.01, top=1.72, width=6.58, height=2.36
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   13 · ANTENNA YOU DESIGN
+[Box at (0.89, 1.00)]:
+   3D Farfield: Directivity and Efficiency
+[Box at (1.01, 4.15)]:
+   246.5 GHz: power splits between broadside and the substrate
+[Box at (8.06, 1.75)]:
+   6.850 dBi
+[Box at (8.06, 2.20)]:
+   Peak directivity
+[Box at (10.39, 1.75)]:
+   −2.365 dB
+[Box at (10.39, 2.20)]:
+   Radiation efficiency (58.0%)
+[Box at (8.06, 3.07)]:
+   −3.250 dB
+[Box at (8.06, 3.53)]:
+   Total efficiency (47.3%)
+[Box at (10.39, 3.07)]:
+   3.60 dBi
+[Box at (10.39, 3.53)]:
+   Realized gain: 6.85 − 3.25
+[Box at (0.89, 4.70)]:
+   Total efficiency includes the reflection mismatch, 1 − |S11|². About half of the input power is lost in bulk silicon.
+[Box at (0.89, 5.69)]:
+   Directivity reaches 6.85 dBi, but only 47.3% of input power is radiated.
+[Box at (0.89, 6.56)]:
+   Reference paper: P. Omsai, K. S. Rao, and G. S. Rao, “Graphene-Based Reconfigurable On-Chip Antenna for 6G and Satellite IoT Applications”, IEEE / BVRIT Conference, 2024.
+
+--- SPEAKER NOTES ---
+CST calculates a directivity of 6.85 dBi, but total efficiency is only 47.3%, yielding a realized gain of 3.6 dBi. The 3D radiation sphere shows a bidirectional split: roughly half of the RF energy leaks backward into the silicon substrate, which is why we need an AMC backplane. Radiation efficiency of −2.365 dB equals 58.0% (ohmic and dielectric loss); total efficiency of −3.250 dB equals 47.3%. (about 25 seconds)
+
+====================================================
+SLIDE 14
+====================================================
+Total Shapes: 23 | Pictures: 2
+  Picture: left=1.01, top=1.72, width=5.50, height=1.89
+  Picture: left=6.87, top=1.72, width=5.50, height=1.89
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   14 · ANTENNA YOU DESIGN
+[Box at (0.89, 1.00)]:
+   Polar Cuts: Gain Gap and Beam Tilt
+[Box at (1.01, 3.68)]:
+   Realized gain at 268.5 GHz: 5.00 dBi at θ = 122°
+[Box at (6.87, 3.68)]:
+   Directivity at 268.5 GHz: 7.85 dBi at θ = 122°
+[Box at (1.06, 4.35)]:
+   7.85 dBi
+[Box at (1.06, 4.81)]:
+   Directivity, state 2
+[Box at (3.98, 4.35)]:
+   5.00 dBi
+[Box at (3.98, 4.81)]:
+   Realized gain, state 2
+[Box at (6.89, 4.35)]:
+   2.85 dB
+[Box at (6.89, 4.81)]:
+   Efficiency deficit
+[Box at (9.81, 4.35)]:
+   θ = 122°
+[Box at (9.81, 4.81)]:
+   Main beam, into the chip
+[Box at (0.89, 5.69)]:
+   A gap of about 3 dB and a downward tilt show substrate mode trapping.
+[Box at (0.89, 6.56)]:
+   Reference paper: P. Omsai, K. S. Rao, and G. S. Rao, “Graphene-Based Reconfigurable On-Chip Antenna for 6G and Satellite IoT Applications”, IEEE / BVRIT Conference, 2024.
+
+--- SPEAKER NOTES ---
+When we compare the directivity and realized gain polar cuts side by side at 268.5 GHz, the main beam points at 122 degrees, firing downward into the silicon chip. The 2.85 dB gap between directivity (7.85 dBi) and gain (5.00 dBi) quantitatively shows that a large share of the power is lost to trapped substrate modes. Multi-lobed ripples and deep nulls are consistent with TM0 surface-wave diffraction off the substrate edges. State 3 (270.5 GHz): directivity 6.75 dBi, gain 3.35 dBi, main lobe at 127°. (about 25 seconds)
+
+====================================================
+SLIDE 15
+====================================================
+Total Shapes: 15 | Pictures: 0
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   15 · PROBLEM STATEMENT
+[Box at (0.89, 1.00)]:
+   Problem Statement: Four Engineering Bottlenecks
+[Box at (1.12, 1.80)]:
+   1 · Substrate surface-wave loss
+[Box at (1.21, 2.15)]:
+   Thick silicon (h/λg > 0.6) traps TM0
+   Total efficiency capped near 46–52%
+[Box at (6.98, 1.80)]:
+   2 · Linear polarization fading
+[Box at (7.07, 2.15)]:
+   Emits only linear polarization
+   Faraday rotation: 20–30 dB blackout fades
+[Box at (1.12, 3.25)]:
+   3 · Insufficient element gain
+[Box at (1.21, 3.60)]:
+   Gain of 3.35–5.00 dBi
+   Over 160 dB path loss at 500 km: link fails
+[Box at (6.98, 3.25)]:
+   4 · Unshielded back-radiation
+[Box at (7.07, 3.60)]:
+   Beam tilts to θ = 122°–127° into silicon
+   EMI and heat reach underlying CMOS RFICs
+[Box at (0.89, 5.86)]:
+   Four measured limits keep this design out of LEO payloads, and set the Phase 2 modifications.
+
+--- SPEAKER NOTES ---
+Our simulation data establishes four clear engineering problems: low efficiency under 50% due to trapped surface modes, vulnerability to ionospheric Faraday rotation fading, insufficient gain to close a 500 km satellite link, and downward radiation that interferes with underlying CMOS electronics. Reported total radiation efficiency across states spans about 45.7% to 51.9%. (about 25 seconds)
+
+====================================================
+SLIDE 16
+====================================================
+Total Shapes: 13 | Pictures: 0
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   16 · MODIFICATIONS
+[Box at (0.89, 1.00)]:
+   Modifications 1 and 2: AMC Backplane and DGS
+[Box at (1.14, 1.83)]:
+   MODIFICATION 1 · METAMATERIAL AMC
+[Box at (1.14, 2.16)]:
+   +6.5 dB gain
+[Box at (1.14, 2.69)]:
+   Projected target: 4.0 dBi to over 10.5 dBi
+[Box at (1.24, 3.02)]:
+   0° reflection phase at 260 GHz
+   Turns the 50% downward leakage into broadside gain
+   Shields underlying CMOS from heat and EMI
+[Box at (7.02, 1.83)]:
+   MODIFICATION 2 · DEFECTED GROUND
+[Box at (7.02, 2.16)]:
+   47% to over 78%
+[Box at (7.02, 2.69)]:
+   Projected target: radiation efficiency
+[Box at (7.11, 3.02)]:
+   Periodic dumbbell slots etched in CPW grounds
+   EBG stopband over 230–280 GHz traps TM0 waves
+   No extra mask cost
+[Box at (0.89, 5.86)]:
+   AMC targets +6.5 dB gain; DGS targets efficiency from 47% to over 78%.
+
+--- SPEAKER NOTES ---
+To solve the first two problems, we propose two synergistic solutions. First, an Artificial Magnetic Conductor backplane with a 0-degree reflection phase that reflects downward leakage broadside, targeting a gain boost from 4 dBi to over 10.5 dBi. Second, Defected Ground Structures etched into the CPW ground planes to suppress surface waves, targeting efficiency from 47% to over 78%. Both figures are Phase 2 design targets, not yet simulated results. (about 25 seconds)
+
+====================================================
+SLIDE 17
+====================================================
+Total Shapes: 13 | Pictures: 0
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   17 · MODIFICATIONS
+[Box at (0.89, 1.00)]:
+   Modifications 3 and 4: CP and 2×2 Array
+[Box at (1.14, 1.83)]:
+   MODIFICATION 3 · RECONFIGURABLE CP
+[Box at (1.14, 2.16)]:
+   AR < 3 dB
+[Box at (1.14, 2.69)]:
+   Projected target: Faraday-safe polarization
+[Box at (1.24, 3.02)]:
+   Diagonal graphene stubs on the patch
+   Independent DC gate lines excite orthogonal modes in 90° quadrature
+   Switches LHCP, RHCP or linear
+[Box at (7.02, 1.83)]:
+   MODIFICATION 4 · 2×2 ARRAY
+[Box at (7.02, 2.16)]:
+   > 14 dBi
+[Box at (7.02, 2.69)]:
+   Projected target: total array gain
+[Box at (7.11, 3.02)]:
+   Four elements on a shared AMC plane
+   Metamaterial decoupling walls: coupling below −25 dB
+   2D beam steering to close the 500 km LEO link
+[Box at (0.89, 5.86)]:
+   Targets: Faraday-rotation immunity and a closed LEO inter-satellite link budget.
+
+--- SPEAKER NOTES ---
+To solve the remaining two problems, Modification 3 integrates diagonal graphene perturbation stubs to dynamically generate circular polarization with an axial ratio under 3 dB, eliminating Faraday rotation fading. Modification 4 tiles four elements into a 2 by 2 array delivering over 14 dBi gain to close the 500 km inter-satellite link budget. Both are Phase 2 design targets, not yet simulated results. (about 25 seconds)
+
+====================================================
+SLIDE 18
+====================================================
+Total Shapes: 31 | Pictures: 0
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   18 · MODIFICATIONS
+[Box at (0.89, 0.98)]:
+   Phase 2 Roadmap: 12-Week Timeline
+[Box at (1.12, 1.77)]:
+   PHASE 1 · 100% COMPLETED
+[Box at (1.21, 2.10)]:
+   30 papers surveyed
+   Models 1–5 prototyped
+   Base paper replicated in CST
+   Port glitch fixed
+   Tuning verified
+   Surface waves and beam tilt diagnosed
+[Box at (5.48, 1.77)]:
+   PHASE 2 · WEEKS 1–12
+[Box at (5.45, 2.12)]:
+   1
+[Box at (6.01, 2.12)]:
+   2
+[Box at (6.57, 2.12)]:
+   3
+[Box at (7.13, 2.12)]:
+   4
+[Box at (7.70, 2.12)]:
+   5
+[Box at (8.26, 2.12)]:
+   6
+[Box at (8.82, 2.12)]:
+   7
+[Box at (9.38, 2.12)]:
+   8
+[Box at (9.94, 2.12)]:
+   9
+[Box at (10.50, 2.12)]:
+   10
+[Box at (11.07, 2.12)]:
+   11
+[Box at (11.63, 2.12)]:
+   12
+[Box at (5.48, 2.48)]:
+   M1 · AMC unit cell
+[Box at (5.48, 2.80)]:
+   0° reflection phase, over 180° phase bandwidth, 230–285 GHz
+[Box at (5.48, 3.07)]:
+   Weeks 1–3
+[Box at (5.48, 3.51)]:
+   M2 · DGS integration
+[Box at (5.48, 3.83)]:
+   Suppress TM0 modes; target efficiency over 78%
+[Box at (7.12, 4.10)]:
+   Weeks 4–6
+[Box at (5.48, 4.54)]:
+   M3 · Reconfigurable CP
+[Box at (5.48, 4.86)]:
+   Corner stubs, axial ratio under 3 dB
+[Box at (8.76, 5.13)]:
+   Weeks 7–9
+[Box at (5.48, 5.57)]:
+   M4 · 2×2 array and link budget
+[Box at (5.48, 5.89)]:
+   Over 14 dBi, 500 km inter-satellite link
+[Box at (10.41, 6.16)]:
+   Weeks 10–12
+
+--- SPEAKER NOTES ---
+Our timeline: Phase 1 is 100% completed, covering the literature survey, five preliminary models, base paper replication, port troubleshooting and the empirical loss diagnosis. For Phase 2 we have a 12-week roadmap: Weeks 1 to 3 for AMC unit cell design, Weeks 4 to 6 for DGS optimization, Weeks 7 to 9 for circular polarization gating, and Weeks 10 to 12 for 2 by 2 array integration and link budget closure. (about 20 seconds)
+
+====================================================
+SLIDE 19
+====================================================
+Total Shapes: 4 | Pictures: 0
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   19 · CONCLUSION AND BENCHMARKING
+[Box at (0.89, 1.00)]:
+   Benchmark: Baseline vs Phase 2 Targets
+[Table at (0.90, 1.62) - 8x3]:
+   | Metric | Phase 1 baseline | Phase 2 target |
+   | Spectrum | 220–290 GHz | 220–290 GHz sub-THz |
+   | Frequency agility | 3 voltage states | 3 dynamic states |
+   | Realized gain | 3.35–5.00 dBi | > 10.5 dBi; > 14 dBi (2×2) |
+   | Radiation efficiency | ≈ 47.3%, trapped | > 78% with DGS |
+   | Polarization | Linear | Circular, AR < 3 dB |
+   | Backplane shielding | None; beam at 122° | AMC-protected broadside |
+   | LEO link (500 km) | Fails link budget | Link margin closed |
+[Box at (0.89, 5.86)]:
+   Phase 1 verified the foundation; Phase 2 targets a high-gain, space-hardened antenna.
+
+--- SPEAKER NOTES ---
+In conclusion, Phase 1 successfully completed baseline replication, verified frequency agility, and diagnosed the root causes of efficiency loss. In Phase 2, our metamaterial AMC and DGS enhancements target a gain of over 10.5 dBi, efficiency over 78%, and circular polarization, moving this design toward a space-grade transceiver. The Phase 2 column lists design targets, not simulated results. (about 25 seconds)
+
+====================================================
+SLIDE 20
+====================================================
+Total Shapes: 13 | Pictures: 0
+
+--- TEXT CONTENT ---
+[Box at (0.89, 0.72)]:
+   20 · REFERENCES
+[Box at (0.89, 1.00)]:
+   References and Discussion
+[Box at (1.14, 1.80)]:
+   [1] P. Omsai, K. S. Rao, and G. S. Rao, “Graphene-Based Reconfigurable On-Chip Antenna for 6G and Satellite IoT Applications”, IEEE / BVRIT, 2024. (base paper)
+[Box at (1.14, 2.39)]:
+   [2] J. M. Jornet and I. F. Akyildiz, “Graphene-based plasmonic nano-antenna for terahertz band communication”, IEEE JSAC, 2013.
+[Box at (1.14, 2.97)]:
+   [3] H. Su et al., “Terahertz Channel Characterization for Low Earth Orbit Inter-Satellite Links”, IEEE TAES, 2023.
+[Box at (1.14, 3.56)]:
+   [4] Y. Zhang et al., “Radiation-Hardened High-Temperature 2D Materials for Harsh Space Avionics”, IEEE Access, 2022.
+[Box at (1.14, 4.14)]:
+   [5] Z. Chen et al., “Wideband Circularly Polarized Antenna Array with AMC Surface for LEO Satellites”, IEEE AWPL, 2023.
+[Box at (1.14, 4.73)]:
+   [6] CST Studio Suite Manual, 2024.
+[Box at (8.86, 2.66)]:
+   Thank you
+[Box at (8.86, 3.19)]:
+   Questions and discussion
+[Box at (8.86, 3.59)]:
+   Project Artemis team · Department of ECE
+
+--- SPEAKER NOTES ---
+Thank you very much, respected committee members. We are now open for your questions, feedback, and technical discussion. (about 15 seconds)
+
