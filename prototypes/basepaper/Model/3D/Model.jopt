@@ -76,7 +76,7 @@
                 {
                     "Active": "True",
                     "Anchors": "5",
-                    "Initial Value": "1.1556699668775",
+                    "Initial Value": "1.1",
                     "Max Value": "1.20",
                     "Min Value": "1",
                     "Parameter Name": "L_gnd"
@@ -84,7 +84,7 @@
                 {
                     "Active": "True",
                     "Anchors": "5",
-                    "Initial Value": "0.46924666675116",
+                    "Initial Value": "0.5",
                     "Max Value": "0.56",
                     "Min Value": "0.46",
                     "Parameter Name": "L_patch"
@@ -156,7 +156,7 @@
                 {
                     "Active": "True",
                     "Anchors": "5",
-                    "Initial Value": "0.095486099194935",
+                    "Initial Value": "0.12",
                     "Max Value": "0.15",
                     "Min Value": "0.09",
                     "Parameter Name": "W_feed"
@@ -164,7 +164,7 @@
                 {
                     "Active": "True",
                     "Anchors": "5",
-                    "Initial Value": "0.63049023292837",
+                    "Initial Value": "0.6",
                     "Max Value": "0.66",
                     "Min Value": "0.54",
                     "Parameter Name": "W_patch"

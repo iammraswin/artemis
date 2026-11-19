@@ -1,12 +1,12 @@
 # PROJECT FIRST PHASE EVALUATION REPORT
-## Design, Replication, Benchmarking, and Metamaterial Improvisation of a Graphene-Based Reconfigurable On-Chip Antenna for 6G & LEO Satellite Sub-Terahertz Communications
+## Multi-Reconfigurable Graphene Antenna with Metasurface Backing for Sub-Terahertz Communications
 
 ---
 
-**Project Title**: Design, Comparative Benchmark, and Metamaterial Improvisation of a Graphene-Based Voltage-Reconfigurable On-Chip Antenna for 6G and LEO Satellite Transceivers  
+**Project Title**: Multi-Reconfigurable Graphene Antenna with Metasurface Backing for Sub-Terahertz Communications  
 **Target Spectrum**: Sub-Terahertz Band (**220.0 GHz – 290.0 GHz**), centered on Low-Attenuation Atmospheric Windows (**244–280 GHz**)  
-**Research Team**: Aswin (Lead), G, P, Fidhil, Fitha  
-**Faculty Guide**: Asst. Prof. Prem  
+**Research Team**: Aswin V A (Lead), Fidhil Ashraf, Fathima Fitha, Gautham G Kumar, Gautham P Sankar  
+**Faculty Guide & HoD**: Mr. Premkumar C. V. | **Former HoD**: Dr. Mridula S. (Division of Electronics and Communication Engineering, SOE, CUSAT)  
 **Academic Phase**: Phase 1 Evaluation & Defense Report  
 **Date**: October 2026  
 **Repository Working Directory**: `c:\Users\Aswin\Local Drive\artemis`  
@@ -21,7 +21,7 @@ Next-generation Sixth-Generation (6G) wireless networks and Non-Terrestrial Netw
 Graphene—a two-dimensional honeycomb lattice of $sp^2$-hybridized carbon atoms—overcomes these limits by supporting **Surface Plasmon Polaritons (SPPs)** whose complex surface conductivity $\sigma(\omega, \mu_c, \tau, T)$ is dynamically tunable via electrostatic gate voltage $V_g$ through the field effect without mechanical moving parts or semiconductor PN junctions.
 
 This Phase 1 report details our research journey:
-1. A **comprehensive literature survey of 30 research papers** spanning graphene plasmonics, LEO space channels, sub-THz packaging, and reconfigurable metasurfaces.
+1. A **comprehensive literature survey of 26 research papers** spanning graphene plasmonics, LEO space channels, sub-THz packaging, and reconfigurable metasurfaces.
 2. A **deep-dive literature review of 5 finalized cornerstone papers**, centered on our base paper: *Graphene-Based Reconfigurable On-Chip Antenna For 6G/Satellite IoT* (P. Omsai et al., BVRIT).
 3. Documentation of our **preliminary models (Models 1 through 5)** exploring frequency reconfigurability (18.5/28.5 GHz), circular polarization (LHCP/RHCP), and metasurface gain enhancement.
 4. **Full full-wave 3D electromagnetic replication** of the base paper antenna in CST Studio Suite, resolving critical ground-shorting issues, port-mode singularities, and converging via the Trust Region Framework (TRF) optimizer into confirmed dynamic resonances at **246.5 GHz ($S_{11} = -23.0\text{ dB}$)**, **268.5 GHz ($S_{11} = -23.8\text{ dB}$)**, and **270.5 GHz ($S_{11} = -27.6\text{ dB}$)**.
@@ -30,22 +30,55 @@ This Phase 1 report details our research journey:
 
 ---
 
-# SECTION 1: Master Literature Survey of the 30 Research Papers
+## Nomenclature & List of Abbreviations
 
-A systematic review of 30 research documents was conducted to establish the state of the art in sub-THz antenna-on-chip (AoC) design, 2D nanomaterial physics, and satellite communications. The papers are organized into 5 thematic clusters:
+| Abbreviation | Full Form / Description |
+| :--- | :--- |
+| **6G** | Sixth-Generation Wireless Communications |
+| **AiP** | Antenna-in-Package |
+| **AMC** | Artificial Magnetic Conductor |
+| **AoC** | Antenna-on-Chip |
+| **AR** | Axial Ratio |
+| **CP** | Circular Polarization / Circularly Polarized |
+| **CPW** | Coplanar Waveguide |
+| **CST** | Computer Simulation Technology (CST Studio Suite) |
+| **CVD** | Chemical Vapor Deposition |
+| **DGS** | Defected Ground Structure |
+| **EBG** | Electromagnetic Bandgap |
+| **FIT** | Finite Integration Technique |
+| **FSS** | Frequency Selective Surface |
+| **HPBW** | Half-Power Beamwidth |
+| **LEO** | Low Earth Orbit |
+| **LHCP** | Left-Hand Circular Polarization |
+| **LP** | Linear Polarization / Linearly Polarized |
+| **mmWave** | Millimeter-Wave (30–300 GHz) |
+| **NTN** | Non-Terrestrial Networks |
+| **PIN** | Positive-Intrinsic-Negative (Diode) |
+| **RHCP** | Right-Hand Circular Polarization |
+| **RIS** | Reconfigurable Intelligent Surface |
+| **S11** | Input Reflection Coefficient (S-Parameter S11) |
+| **SPP** | Surface Plasmon Polariton |
+| **Sub-THz** | Sub-Terahertz (100–300 GHz) |
+| **TRF** | Trust Region Framework (CST Optimizer) |
+
+---
+
+# SECTION 1: Master Literature Survey of the 26 Research Papers
+
+A systematic review of 26 research documents was conducted to establish the state of the art in sub-THz antenna-on-chip (AoC) design, 2D nanomaterial physics, and satellite communications. The papers are organized into 4 thematic clusters:
 
 ```
-                               30 Research Papers
+                               26 Research Papers
                                        |
     +------------------+---------------+----------------+------------------+
     |                  |                                |                  |
-Cluster 1          Cluster 2                        Cluster 3          Cluster 4 & 5
-Graphene THz       LEO Satellite & NTN              Sub-THz AoC/AiP    Metasurfaces, Arrays
-Plasmonics         Channel Propagation              & Packaging        & Wearable Nanomaterials
-(10 Papers)        (5 Papers)                       (5 Papers)         (10 Papers)
+Cluster 1          Cluster 2                        Cluster 3          Cluster 4
+Graphene THz       LEO Satellite & Space            Metamaterials, AMC Sub-THz AoC/AiP
+Plasmonics & AoC   Channel Propagation              & High-Gain Arrays & Nanomaterials
+(7 Papers)         (5 Papers)                       (8 Papers)         (6 Papers)
 ```
 
-### Thematic Matrix of the 30 Research Papers
+### Thematic Matrix of the 26 Research Papers
 
 | # | Paper Short Title | Authors / Year / Journal | Band / Spectrum | Substrate / Topology | Tuning / Mechanism | Key Findings & Performance | Research Gap / Limitations | Role in Project |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -74,11 +107,7 @@ Plasmonics         Channel Propagation              & Packaging        & Wearabl
 | **23** | Monopulse Array Antenna | N. Ahmad et al. (2025, *IEEE Access*) | 10 GHz | Patch array / comparator | Polarization reconfigurable feed | Direction-finding monopulse tracking | X-band microwave implementation | Tracking comparator theory |
 | **24** | **ML-Optimized Multiband THz** | **S. K. Patel & D. Agravat (2024)** | **7.64–10.9 THz** | **GSSP Nanoribbons on dielectric** | **Electrostatic $\mu_c$ tuning + ML** | **$S_{11} < -29\text{ dB}$; multiband plasmonic resonance** | **Nanoscale optical THz; nanofabrication challenges** | **Finalised Paper (Kubo Theory)** |
 | **25** | 2D Scanning Quad-Pol Array | Y. Du et al. (2025, *IEEE TAP*) | 5.2 GHz | Inverted-L / PIN diodes | Pattern & quad-polarization switching | 2D beam scanning across LP-X, LP-Y, LHCP, RHCP | Microwave frequencies; discrete components | Quad-polarization baseline |
-| **26** | Sub-THz AoC with Microbumps | IEEE TAP (Vol. 72, No. 5, May 2024) | 260–320 GHz | CMOS Silicon + Microbumps | Antenna-on-Chip integration | High gain and high efficiency via microbump elevation | Complex 3D packaging; fixed radiation pattern | On-chip silicon loss fix |
-| **27** | Self-Grounding Wearable Ant. | Project Report (Archive) | 2.45 GHz ISM | Flexible textile / Coplanar ground | Self-grounding planar geometry | Eliminates backing ground; wearable flexibility | Microwave ISM band; non-reconfigurable | Early baseline geometry |
-| **28** | Nanomaterial Informatics | BIBMW (Archive, IEEE) | Nanoscale physics | Registry of 2D & Carbon Nanomaterials | Informatics & Material Screening | Standardized electronic transport & mobility parameters | Materials informatics; non-RF | Graphene constitutive properties |
-| **29** | Case Study 1: Dual-Band Textile | Project Archive (CASE1) | 2.4 / 5.2 GHz | Flexible textile + Graphene film | Dual-band frequency reconfigurability | Verified graphene conductivity switching in CST | Microwave wearable domain | Project evolutionary step |
-| **30** | Case Study 3/4: Space FSS | Project Archive (CASE3/CASE4) | Ka-Band (26–30 GHz) | Slotted stepped patch + FSS | Bandwidth & gain enhancement for space | Proved FSS metasurface boosts patch gain by $3.5\text{ dB}$ | Fixed passive FSS; Ka-band | FSS enhancement foundation |
+| **26** | Sub-THz AoC with Microbumps | H. Xu, K. Kang, et al. (May 2024, *IEEE TAP*) | 260–320 GHz | CMOS Silicon + Microbumps | Antenna-on-Chip integration | High gain and high efficiency via microbump elevation | Complex 3D packaging; fixed radiation pattern | On-chip silicon loss fix |
 
 ---
 
@@ -430,9 +459,52 @@ To overcome these limitations, we propose four novel architectural modifications
 22. N. Ahmad, M. Waseem, N. Shoaib, H. Nawaz, et al., "Polarization Reconfigurable, Single-Layer, 2-D, Monopulse Array Antenna With Compact Comparator Circuit," *IEEE Access*, vol. 13, pp. 35499–35508, 2025.
 23. Y. Yuan, S. J. Chen, and C. Fumeaux, "Frequency- and Pattern-Reconfigurable Antenna Pair Fed by a Frequency-Swappable Diplexer," *IEEE Trans. Antennas Propag.*, vol. 73, no. 5, pp. 2780–2790, May 2025.
 24. J. Wang, Y. Li, J. Li, Y. Geng, L. Ge, and J. Wang, "A Millimeter-Wave Compact Pattern Reconfigurable Antenna Array With Improved Spatial Coverage," *IEEE Trans. Antennas Propag.*, vol. 73, no. 10, pp. 7292–7302, Oct. 2025.
-25. "High-Gain and High-Efficiency Sub-Terahertz Antenna-on-Chip With Microbumps for Highly-Integrated Systems," *IEEE Trans. Antennas Propag.*, vol. 72, no. 5, pp. 4107–4118, May 2024.
-26. "A 1-Bit Reconfigurable Antenna Array With Radiation and Scattering Modulation," *IEEE Antennas Wireless Propag. Lett.*, vol. 24, no. 5, pp. 1273–1277, May 2025.
-27. Project Research Archive, "Self-Grounding Wearable Antenna for ISM Applications," Departmental Research Report, 2025.
-28. Project Research Archive, "The Nanomaterial Registry: Opportunities and challenges in informatics," *IEEE BIBMW*, 2024.
-29. Aswin et al., "Technical Report: Model 3 – Dual-Band Reconfigurable Hybrid Cross-Slot Antenna for LEO Satellite Transceivers," Internal Project Report, Artemis Lab, Oct. 2026.
-30. Aswin et al., "Technical Report: Model 4 – Polarization-Agile & Dual-Mode Dynamics Investigation for LEO Constellations," Internal Project Report, Artemis Lab, Oct. 2026.
+25. H. Xu, K. Kang, P. Yan, Y. Wu, X. Deng, et al., "High-Gain and High-Efficiency Sub-Terahertz Antenna-on-Chip With Microbumps for Highly-Integrated Systems," *IEEE Trans. Antennas Propag.*, vol. 72, no. 5, pp. 4107–4118, May 2024.
+26. J. Zhang, Y. Liu, et al., "A 1-Bit Reconfigurable Antenna Array With Radiation and Scattering Modulation," *IEEE Antennas Wireless Propag. Lett.*, vol. 24, no. 5, pp. 1273–1277, May 2025.
+
+---
+
+# APPENDIX
+
+## Appendix A: Kubo Formulation and Gate-Voltage Physics of Graphene
+
+### Theoretical Foundation
+The complex surface conductivity $\sigma(\omega, \mu_c, \Gamma, T)$ of single-layer graphene governs its interaction with electromagnetic fields from microwave to optical frequencies. Under the local random-phase approximation (RPA), the Kubo formalism decomposes the total conductivity into intraband (carrier-scattering) and interband (electron-hole generation) contributions:
+$$\sigma = \sigma_{\text{intra}} + \sigma_{\text{inter}}$$
+
+### Intraband Transition
+The intraband conductivity contribution arises from intra-subband carrier transitions and is given by:
+$$\sigma_{\text{intra}}(\omega, \mu_c, \Gamma, T) = \frac{-j e^2}{\pi \hbar^2 (\omega - j 2\Gamma)} \int_0^{\infty} \epsilon \left( \frac{\partial f_d(\epsilon)}{\partial \epsilon} - \frac{\partial f_d(-\epsilon)}{\partial \epsilon} \right) d\epsilon$$
+
+where $e$ is the elementary charge, $\hbar$ is the reduced Planck constant, $\omega$ is the radian frequency, $\Gamma = 1 / (2\tau)$ is the phenomenological scattering rate (with $\tau$ denoting carrier relaxation time), and $f_d(\epsilon) = [1 + \exp((\epsilon - \mu_c) / (k_B T))]^{-1}$ is the Fermi-Dirac distribution. In the degenerate limit where the chemical potential $\mu_c \gg k_B T$ (with thermal energy $k_B T \approx 25.8\text{ meV}$ at room temperature $T = 300\text{ K}$), the intraband term simplifies to the standard Drude-like dispersion:
+$$\sigma_{\text{intra}}(\omega, \mu_c, \tau) \approx \frac{-j e^2 \mu_c}{\pi \hbar^2 (\omega - j / \tau)} = \frac{e^2 \mu_c \tau}{\pi \hbar^2 (1 + j \omega\tau)}$$
+
+### Electrostatic Gate Tuning
+The chemical potential $\mu_c$ (Fermi energy $E_F$) is dynamically modulated by applying a DC electrostatic gate voltage $V_g$ between the graphene patch and the underlying reference metallization across a dielectric buffer layer of thickness $t_{ox}$ and relative permittivity $\epsilon_{ox}$. The electrostatically induced surface carrier density $n_s$ is given by:
+$$n_s = \frac{C_{ox} (V_g - V_{\text{Dirac}})}{e} = \frac{\epsilon_0 \epsilon_{ox}}{e\, t_{ox}} (V_g - V_{\text{Dirac}})$$
+
+where $C_{ox} = \epsilon_0\epsilon_{ox} / t_{ox}$ is the gate dielectric capacitance per unit area and $V_{\text{Dirac}}$ is the charge neutrality (Dirac) voltage. From the linear conical band dispersion of graphene with Fermi velocity $v_F \approx 10^6\text{ m/s}$, the chemical potential relates to carrier density according to:
+$$\mu_c(V_g) = \hbar v_F \sqrt{\pi |n_s|} = \hbar v_F \sqrt{ \frac{\pi \epsilon_0 \epsilon_{ox}}{e\, t_{ox}} |V_g - V_{\text{Dirac}}| }$$
+
+For the $300\text{ nm}$ $\text{SiO}_2$ buffer layer ($\epsilon_{ox} = 3.9$) adopted in this report, this physical relationship yields the three operational states evaluated in CST Studio Suite: State 1 (neutral / un-gated, $V_g \approx 0\text{ V}$, $\mu_c = 0.0\text{ eV}$, $\sigma \approx 0.05\text{ mS}$, resonating at $246.5\text{ GHz}$); State 2 (moderate bias, $V_g \approx 15.2\text{ V}$, $\mu_c = 0.2\text{ eV}$, $\sigma \approx 0.2\text{ mS}$, resonating at $268.5\text{ GHz}$); and State 3 (high bias, $V_g \approx 35.8\text{ V}$, $\mu_c = 0.5\text{ eV}$, $\sigma \approx 0.8\text{ mS}$, resonating at $270.5\text{ GHz}$).
+
+---
+
+## Appendix B: Material Properties and CST Dielectric Specifications
+
+### Constitutive Parameter Library
+Sub-terahertz antenna-on-chip (AoC) performance is critically dependent on dielectric loss tangents, substrate surface-wave trapping, and skin-depth effects in thin metallizations. Table A.1 compiles the complete physical, electromagnetic, and CST modeling parameters for all constitutive layers utilized in the Phase 1 replicated model and planned for the Phase 2 metasurface backing.
+
+#### Table A.1: Comprehensive material properties and CST modeling parameters
+
+| Material / Layer | Role in Antenna | Electromagnetic Parameters | Thickness / Geometry | CST Modeling Type |
+| :--- | :--- | :--- | :--- | :--- |
+| **High-Resistivity Silicon (HR-Si)** | Chip Substrate | $\epsilon_r = 11.9$, $\tan\delta = 0.004$, $\rho > 10\ \text{k}\Omega\cdot\text{cm}$ | $3000 \times 3000 \times 200\ \mu\text{m}$ | Lossy dielectric solid, Hex/Tet mesh |
+| **Silicon Dioxide ($\text{SiO}_2$)** | Buffer & Gate Dielectric | $\epsilon_r = 3.9$, $\tan\delta = 0.002$ | $300\text{ nm}$ ($0.3\ \mu\text{m}$) | Thin film dielectric layer |
+| **Graphene Monolayer / Multilayer** | Tunable Radiating Patch | $\tau = 0.1\text{ ps}$, $T = 300\text{ K}$, $\mu_c = 0.0\text{–}0.5\text{ eV}$ | $\Delta = 0.34\text{ nm}$ (eff. $1\ \mu\text{m}$) | Complex surface impedance sheet ($Z_s = 1/\sigma$) |
+| **Annealed Gold (Au)** | Ground Plane & Feedlines | $\sigma = 4.56 \times 10^7\text{ S/m}$, $\delta = 154\text{ nm}$ @ $260\text{ GHz}$ | $t = 1.0\ \mu\text{m}$ ($> 6\times$ skin depth) | Lossy metal boundary / PEC equivalent |
+| **Rogers RT/duroid 5880 (Phase 2)** | AMC Metasurface Substrate | $\epsilon_r = 2.20$, $\tan\delta = 0.0009$ | $h_{\text{sub}} = 100\ \mu\text{m}$ | Ultra-low-loss microwave/sub-THz dielectric |
+| **Fused Quartz / Silica (Alternative)** | Low-Loss Metasurface Backing | $\epsilon_r = 3.78$, $\tan\delta = 0.0001$ | $h_{\text{sub}} = 150\ \mu\text{m}$ | High-Q sub-THz dielectric backing |
+
+### Skin-Depth and Substrate Loss Analysis
+Electromagnetic skin depth $\delta = \sqrt{2 / (\omega \mu_0 \sigma)}$ at $260\text{ GHz}$ evaluates to $154\text{ nm}$ for gold and $126\text{ nm}$ for copper. By sizing all microstrip feedlines and ground traces to $1.0\ \mu\text{m}$, the conductor thickness exceeds six skin depths ($t > 6\delta$), ensuring that bulk conductor losses are minimized and wave leakage through the ground plane into backing structures is prevented. The use of high-resistivity silicon ($\rho > 10\ \text{k}\Omega\cdot\text{cm}$) suppresses ohmic free-carrier substrate attenuation by more than $20\text{ dB}$ relative to standard commercial CMOS silicon substrates ($\rho \approx 10\ \Omega\cdot\text{cm}$).

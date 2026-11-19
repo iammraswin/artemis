@@ -37,12 +37,12 @@
       {
          "name": "W_patch",
          "type": "float",
-         "value": 0.63049023292837
+         "value": 0.6
       },
       {
          "name": "L_patch",
          "type": "float",
-         "value": 0.46924666675116
+         "value": 0.5
       },
       {
          "name": "t_patch",
@@ -52,7 +52,7 @@
       {
          "name": "W_feed",
          "type": "float",
-         "value": 0.095486099194935
+         "value": 0.12
       },
       {
          "name": "g_cpw",
@@ -97,7 +97,7 @@
       {
          "name": "L_gnd",
          "type": "float",
-         "value": 1.1556699668775
+         "value": 1.1
       }
    ],
    "outputVariables": []
