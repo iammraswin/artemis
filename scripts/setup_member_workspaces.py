@@ -20,7 +20,7 @@ ROOT = Path(r"c:\Users\Aswin\Local Drive\artemis")
 PHASE2_DIR = ROOT / "Phase-II"
 BASE_CST = ROOT / "prototypes" / "basepaper.cst"
 BASE_DIR = ROOT / "prototypes" / "basepaper"
-PAPERS_DIR = ROOT / "Research Papers"
+PAPERS_DIR = ROOT / "Phase-1" / "Research Papers"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import generate_phase2_assignment_docs as docgen  # noqa: E402
@@ -124,7 +124,7 @@ def populate_member_folder(member_spec: dict) -> None:
     shutil.copy2(ROOT / "scripts" / "cst_driver.py", tools_dir / "cst_driver.py")
     shutil.copy2(ROOT / "Results" / "Phase-2" / "kubo_graphene_260ghz.csv", tools_dir / "kubo_graphene_260ghz.csv")
     shutil.copy2(BASE_DIR / "Model" / "Parameters.json", tools_dir / "Phase1_Baseline_Parameters.json")
-    shutil.copy2(ROOT / "Results" / "Project_Phase_1_Detailed_Report.md", tools_dir / "Project_Phase_1_Detailed_Report.md")
+    shutil.copy2(ROOT / "Phase-1" / "Results" / "Project_Phase_1_Detailed_Report.md", tools_dir / "Project_Phase_1_Detailed_Report.md")
 
     kubo_tables_dir = tools_dir / "kubo_cst_tables"
     kubo_graphene.export_cst_impedance_tables(kubo_tables_dir)

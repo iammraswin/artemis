@@ -346,7 +346,7 @@ def add_code_block(doc: Document, title: str, text: str) -> None:
 # ---------------------------------------------------------------------------
 
 GLOBAL_CONSTRAINTS = [
-    "NEVER modify Phase 1 baseline files (prototypes/basepaper.cst or Phase-I Report/*). Work ONLY inside your assigned folder Phase-II/<Your_Folder>/ using the cloned starter model in models/.",
+    "NEVER modify Phase 1 baseline files (prototypes/basepaper.cst or Phase-1/Phase-I Report/*). Work ONLY inside your assigned folder Phase-II/<Your_Folder>/ using the cloned starter model in models/.",
     "STRICT FREQUENCY LOCK: Target operating window is 244–280 GHz (Sub-THz, centered near 260 GHz); CST simulation sweep MUST remain 220–290 GHz. Do NOT drift to 28 GHz Ka-band, 5.8 GHz, or 1–10 THz optical regimes.",
     "STRICT TUNING MECHANISM LOCK: All dynamic reconfiguration MUST use electrostatic graphene chemical potential modulation (mu_c = 0.0 to 1.0 eV). NEVER introduce PIN diodes, varactors, RF-MEMS, or mechanical switches (they fail >200 GHz).",
     "STRICT MAIN SUBSTRATE & COORDINATE LOCK: Main chip substrate is 3.0 x 3.0 x 0.20 mm High-Resistivity Silicon (eps_r = 11.9, tanD = 0.004 @ 250 GHz) over X = [-1.5, 1.5] mm, Y = [-1.5, 1.5] mm, Z = [0, 0.2] mm. Units MUST stay mm and GHz.",
@@ -408,7 +408,7 @@ MEMBERS: list[dict[str, Any]] = [
         ],
         "out_of_scope": [
             "Do NOT bypass a teammate's subsystem design with ad-hoc geometry hacks; log interface adjustments and sync with the owning member.",
-            "Do NOT modify prototypes/basepaper.cst or Phase-I Report files.",
+            "Do NOT modify prototypes/basepaper.cst or Phase-1/Phase-I Report files.",
             "Do NOT relax any Phase 2 KPI threshold (e.g. accepting AR > 3 dB or efficiency < 65%) without documented root-cause analysis and team sign-off.",
         ],
         "steps": [
@@ -431,7 +431,7 @@ WORKSPACE: c:\\Users\\Aswin\\Local Drive\\artemis\\Phase-II\\01_Aswin_VA
 GOAL: Maintain automation scripts (materials_and_tools/cst_driver.py, kubo_graphene.py), verify baseline reference exports, enforce global architecture locks, and sequentially integrate the 4 verified subsystem models into models/05_artemis_phase2_final.cst. Save all outputs in results/.
 
 NON-NEGOTIABLE CONSTRAINTS (NEVER VIOLATE):
-1. Never modify ../../prototypes/basepaper.cst or ../../Phase-I Report/*. Work only inside Phase-II/01_Aswin_VA/models/ and scripts/.
+1. Never modify ../../prototypes/basepaper.cst or ../../Phase-1/Phase-I Report/*. Work only inside Phase-II/01_Aswin_VA/models/ and scripts/.
 2. Keep frequency band strictly 244–280 GHz (sweep 220–290 GHz), units mm/GHz, 50 Ohm waveguide port (2 modes), HF Frequency Domain Solver (Tetrahedral).
 3. Keep main substrate as 3.0x3.0x0.20 mm HR-Si (eps_r=11.9, tanD=0.004) and CPW clearance L_gnd < L_feed (>= 94 um gap).
 4. All graphene conductivities/surface impedances must come from materials_and_tools/kubo_graphene.py (e^{+j*omega*t} convention). Never use PIN diodes or varactors.
