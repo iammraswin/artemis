@@ -102,7 +102,7 @@ def configure_document(doc: Document, header_label: str) -> None:
         footer = section.footer
         fp = footer.paragraphs[0]
         fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        frun = fp.add_run("SOE, CUSAT — Multi-Reconfigurable Sub-THz Graphene Antenna (244–280 GHz) — Controlled Phase 2 Specification")
+        frun = fp.add_run("SOE, CUSAT — Multi-Reconfigurable Sub-THz Ground Station Antenna (244–280 GHz) — Phase 2 Specification")
         frun.font.name = "Calibri"
         frun.font.size = Pt(8.5)
         frun.font.color.rgb = MUTED_TEXT
@@ -369,12 +369,11 @@ BASELINE_TABLE_ROWS = [
 ]
 
 MASTER_SCHEDULE_ROWS = [
-    ["Stage 0 (Day 1)", "All Members + Aswin", "Verify individual folders (Phase-II/01..05/), pre-cloned starter models & Kubo tables", "Frozen baseline check & parameter lock"],
-    ["Stage 1 (Parallel)", "Fidhil, Fathima, Gautham G, Gautham P", "Independent subsystem design & optimization on cloned baseline", "Verified standalone CST models + CSVs + plots"],
-    ["Stage 2A (Integration 1)", "Aswin + Fidhil", "Merge DGS + AMC backing into 05_artemis_phase2_final.cst", "Efficiency >= 65%, Gain > 10.5 dBi, FTBR > 15 dB"],
-    ["Stage 2B (Integration 2)", "Aswin + Fathima", "Merge dual-gated CP patch onto DGS+AMC stack & re-tune (mu_cx, mu_cy)", "LP / LHCP / RHCP with AR < 3 dB, S11 < -10 dB"],
-    ["Stage 2C (Integration 3)", "Aswin + Gautham G", "Add parasitic graphene steering strips & verify angular scan", "+/-30 to +/-40 deg tilt, SLL < -10 dB"],
-    ["Stage 2D (Final Sign-Off)", "Aswin + Gautham P + All", "Add 20 nm HfO2 + polysilicon bias network, full sweep & LEO link budget", "Vg <= 3.3 V, full Phase 2 verification pack"],
+    ["Stage 0 (Dec 14–16)", "All Members + Aswin", "Verify Phase-II/01..05/ folders, starter CST clones & Kubo tables", "Frozen baseline check & parameter lock"],
+    ["Mid-Sprint (Dec 21, 2026)", "Fidhil, Fathima, Gautham G, Gautham P", "Share initial geometry & preliminary curves (AMC phase / CP / steering / bias)", "No port glitches or ground shorts; band locked 244–280 GHz"],
+    ["Stage 1 HARD DEADLINE (Dec 28, 2026)", "All 4 Track Leads", "Complete standalone CST models & upload ALL CSVs + PNGs to results/", "All track KPIs met (Eff>=65%, Gain>10.5 dBi, AR<3 dB, +/-35 deg, Vg<=3.3 V)"],
+    ["Stage 2A–2C (Dec 29–Jan 2)", "Aswin + Track Leads", "Sequential integration into 05_artemis_phase2_final.cst (DGS+AMC -> CP -> Steering)", "Preserved combined Gain, AR < 3 dB, and +/-35 deg steering"],
+    ["Stage 2D / FINAL SIGN-OFF (Jan 4, 2027)", "Aswin + Gautham P + All", "Integrate 20 nm HfO2 + polysilicon bias, full sweep & Ground-Rx LEO link budget", "Complete Phase 2 verification pack & array-scaled Ground-Rx link margin"],
 ]
 
 
@@ -396,7 +395,7 @@ MEMBERS: list[dict[str, Any]] = [
             ("WHAT", "Maintain the Python/CST automation stack (kubo_graphene.py, cst_driver.py), lock shared dimensional/material interfaces, verify Phase 1 baseline export, and sequentially integrate all 4 subsystem designs into the unified co-simulated Phase 2 antenna (05_artemis_phase2_final.cst)."),
             ("WHY", "Combining 4 independent electromagnetic modifications (DGS+AMC, dual-gate CP, parasitic directors, HfO2 bias chokes) creates strong mutual coupling on a 3x3 mm chip. Without centralized parameter locking, automated state sweeps, and sequential merge verification, subsystem optimizations will detune each other."),
             ("WHERE", "Member Workspace: Phase-II/01_Aswin_VA/ (models/, materials_and_tools/, papers/, results/) | Repo Scripts: scripts/cst_driver.py, scripts/kubo_graphene.py | Final Outputs: Phase-II/01_Aswin_VA/results/ & Results/Phase-2/."),
-            ("WHEN", "Stage 0 (immediate): verify baseline export & share Kubo tables; Stage 1 (continuous): review subsystem compliance gates; Stage 2A->2D (sequential integration): merge Fidhil -> Fathima -> Gautham G -> Gautham P."),
+            ("WHEN", "Stage 0 (Dec 14–16): baseline verification; Mid-Sprint Check (Dec 21, 2026); Stage 1 Gate (Dec 28, 2026); Stage 2 Sequential Merge (Dec 29–Jan 2); Final Ground-Station Sign-Off (Jan 4, 2027)."),
             ("HOW", "Use CST 2021 bundled Python 3.6 (cst.interface / cst.results) and VBA history macros via cst_driver.py to clone, parameterize, run multi-state sweeps, and extract S11, AR, Gain, Directivity, and Efficiency into standardized CSVs and comparative charts."),
         ],
         "in_scope": [
@@ -451,9 +450,9 @@ FIRST TASK: Upgrade cst_driver.py to support run_id lookup and farfield metric e
         "5w1h": [
             ("WHO", "Fidhil Ashraf. Reports verified DGS + AMC geometry parameters and performance to Aswin (Lead) for Stage 2A integration; provides the bottom reflection environment that Fathima and Gautham G's top-layer designs must operate above."),
             ("WHAT", "Design (1) a periodic Artificial Magnetic Conductor (AMC) unit cell exhibiting 0 deg (+/- 90 deg) reflection phase across 244–280 GHz, and (2) periodic sub-wavelength Defected Ground Structure (DGS) slots / backing beneath the 200 um HR-Si chip to eliminate TM0 surface waves and backward radiation."),
-            ("WHY", "Phase 1 CST diagnostics proved that the unbacked 200 um HR-Si chip (eps_r = 11.9, h/lambda_g ~ 0.6) radiates heavily into the -Z substrate hemisphere (main lobe theta = 122–127 deg), trapping >50–70% of power, limiting realized gain to 3.35–5.00 dBi and efficiency to 45.7–58.0% (<=28% in lossy regime), with severe sidelobes (-0.7 to -1.6 dB)."),
+            ("WHY", "Phase 1 CST diagnostics proved that the unbacked 200 um HR-Si chip (eps_r = 11.9, h/lambda_g ~ 0.6) radiates heavily into the -Z substrate hemisphere (main lobe theta = 122–127 deg), trapping >50–70% of power, limiting realized gain to 3.35–5.00 dBi and efficiency to 45.7–58.0%. For a Ground Station / ESIM receiver, -Z leakage picks up 290 K ground thermal noise and multipath interference—requiring FTBR > 15 dB, efficiency >= 65%, and gain > 10.5 dBi."),
             ("WHERE", "Your Workspace: Phase-II/02_Fidhil_Ashraf/ | Starter Model: models/02_dgs_amc_antenna.cst | Unit Cell: models/01_amc_unitcell.cst | Tools & Kubo Tables: materials_and_tools/ | Papers: papers/ | Upload ALL results to: Phase-II/02_Fidhil_Ashraf/results/."),
-            ("WHEN", "Stage 1 (Week 1–2): Complete 01_amc_unitcell.cst first (gate check: +/-90 deg reflection phase covering 244–280 GHz), then build and optimize 02_dgs_amc_antenna.cst for Stage 2A handoff."),
+            ("WHEN", "Mid-Sprint Check (Dec 21, 2026): verified 01_amc_unitcell.cst (+/-90 deg reflection phase across 244–280 GHz). Stage 1 HARD DEADLINE (Dec 28, 2026): completed 02_dgs_amc_antenna.cst + all CSV/PNGs uploaded to results/. Stage 2A merge: Dec 29, 2026."),
             ("HOW", "Use Floquet / Unit-Cell boundaries with Zmax Floquet port de-embedded to the AMC surface for 01_amc_unitcell.cst. Then tile a finite NxN AMC array (e.g., 5x5 or 6x6 within/aligned to 3.0x3.0 mm footprint) on Rogers RT/duroid 5880 (eps_r = 2.20, tanD = 0.0009, h = 100 um) or Fused Quartz (eps_r = 3.78) beneath the HR-Si chip + DGS ground slots in 02_dgs_amc_antenna.cst."),
         ],
         "in_scope": [
@@ -506,9 +505,9 @@ NON-NEGOTIABLE CONSTRAINTS (NEVER VIOLATE):
         "5w1h": [
             ("WHO", "Fathima Fitha. Works in parallel on the cloned baseline geometry and delivers the verified dual-gated/segmented graphene patch topology and (mu_cx, mu_cy) switching table to Aswin (Lead) for Stage 2B integration onto the DGS+AMC stack."),
             ("WHAT", "Transform the linearly polarized baseline graphene patch into a dynamically polarization-reconfigurable radiator switching between Linear Polarization (LP), Left-Hand Circular Polarization (LHCP), and Right-Hand Circular Polarization (RHCP) via asymmetric electrostatic gating (mu_cx != mu_cy)."),
-            ("WHY", "LEO satellites transmit through geomagnetic ionospheric plasma causing Faraday rotation, plus spacecraft attitude maneuvers/tumbling. Linear polarization (LP) suffers 20–30 dB polarization mismatch fading (blackouts). Dynamic LHCP/RHCP switching with Axial Ratio < 3 dB guarantees polarization immunity."),
+            ("WHY", "A sub-THz LEO Ground Station / ESIM terminal receives downlinks from multiple satellite constellations through geomagnetic ionospheric plasma (causing Faraday rotation) and changing satellite roll attitudes. Linear polarization (LP) suffers 20–30 dB polarization mismatch fading (blackouts). Dynamic LP/LHCP/RHCP switching with AR < 3 dB enables universal multi-satellite ground reception."),
             ("WHERE", "Your Workspace: Phase-II/03_Fathima_Fitha/ | Starter Model: models/03_cp_asymmetric_gate.cst (patch zone X in [-0.35,+0.35], Y in [-0.25,+0.25], Z=0.20 mm) | Tools & Kubo Tables: materials_and_tools/ | Papers: papers/ | Upload ALL results to: Phase-II/03_Fathima_Fitha/results/."),
-            ("WHEN", "Stage 1 (Week 1–2): Design patch segmentation & perturbation geometry and optimize (mu_cx, mu_cy) states on baseline clone; Stage 2B: Co-optimize gap/states with Aswin once integrated onto Fidhil's DGS+AMC backing."),
+            ("WHEN", "Mid-Sprint Check (Dec 21, 2026): segmented patch geometry + initial TM10/TM01 split. Stage 1 HARD DEADLINE (Dec 28, 2026): verified LP/LHCP/RHCP switching (AR < 3 dB) + all CSV/PNGs uploaded to results/. Stage 2B merge: Dec 30, 2026."),
             ("HOW", "Partition the graphene patch (e.g., orthogonal X/Y segments, diagonal slots, or asymmetric corner-gated wings separated by >= 5–20 um capacitive isolation gaps) and assign independent Kubo surface impedances Zs(mu_cx) and Zs(mu_cy) from scripts/kubo_graphene.py to split degenerate TM10 and TM01 modes with equal amplitude and +/-90 deg phase difference."),
         ],
         "in_scope": [
@@ -562,9 +561,9 @@ NON-NEGOTIABLE CONSTRAINTS (NEVER VIOLATE):
         "5w1h": [
             ("WHO", "Gautham G Kumar. Works in parallel on the cloned baseline and hands off the verified lateral parasitic strip geometry (lengths, widths, lateral spacing d_para, and mu_c switching states) to Aswin (Lead) for Stage 2C integration."),
             ("WHAT", "Design two (or symmetric arrays of) sub-wavelength parasitic graphene strips flanking the main radiating patch along +/-X, gated between mu_c = 0.0 eV (transparent/director state) and mu_c = 1.0 eV (plasmonic reflector state) to steer the main radiation beam electronically by +/-30 to +/-40 deg (target +/-35 deg)."),
-            ("WHY", "LEO satellites orbit at ~7.5 km/s (~90 min period), causing rapid elevation-angle changes relative to ground gateways. Mechanical gimbals are too heavy/power-hungry for CubeSats/AoC, and >200 GHz semiconductor phase shifters suffer >6 dB insertion loss. Parasitic graphene director/reflector Yagi-Uda style modulation steers the beam electronically with zero phase shifters."),
+            ("WHY", "Ground stations and ESIM terminals must continuously track overhead LEO satellites moving at ~7.5 km/s (~90 min orbit) across the sky. Mechanical tracking gimbals are bulky, slow, and expensive, while >200 GHz semiconductor phase shifters suffer >6 dB insertion loss. Parasitic graphene director/reflector modulation lets the ground-station unit element steer +/-35 deg electronically with zero phase shifters."),
             ("WHERE", "Your Workspace: Phase-II/04_Gautham_G_Kumar/ | Starter Model: models/04_beam_steering.cst (lateral zone |X| in [0.35,1.35], Y in [-0.30,+0.40], Z=0.20 mm, clear of CPW ground at Y<=-0.34) | Tools & Kubo Tables: materials_and_tools/ | Papers: papers/ | Upload ALL results to: Phase-II/04_Gautham_G_Kumar/results/."),
-            ("WHEN", "Stage 1 (Week 1–2): Optimize parasitic strip geometry and verify -35 / 0 / +35 deg steering on baseline clone; Stage 2C: Re-verify steering angle and SLL after integration above Fidhil's DGS+AMC backing."),
+            ("WHEN", "Mid-Sprint Check (Dec 21, 2026): initial parasitic strip spacing sweep & beam tilt check. Stage 1 HARD DEADLINE (Dec 28, 2026): symmetric -35/0/+35 deg steering + all CSV/PNGs uploaded to results/. Stage 2C merge: Dec 31, 2026."),
             ("HOW", "Add parasitic graphene strips (single strips or segmented sub-wavelength resonators) at distance d_para from the driven patch edges in 04_beam_steering.cst, apply Kubo surface impedances from scripts/kubo_graphene.py for (mu_L, mu_R) in {(0,0), (1.0,0.0), (0.0,1.0), (1.0,1.0)} eV, and analyze E-plane/H-plane farfield angle shifts."),
         ],
         "in_scope": [
@@ -611,51 +610,51 @@ NON-NEGOTIABLE CONSTRAINTS (NEVER VIOLATE):
         "filename": "05_Gautham_P_Sankar_Work_Assignment.docx",
         "id": "M5",
         "name": "Gautham P Sankar",
-        "role": "CMOS Bias Network & LEO Link-Budget Validation Lead (Objective 4)",
-        "track": "20 nm ALD HfO2 Gate Stack, High-R Polysilicon RF Chokes & LEO System Link Margin (Milestone 4)",
+        "role": "CMOS Bias Network & Ground-Rx Link-Budget Validation Lead (Objective 4)",
+        "track": "20 nm ALD HfO2 Gate Stack, High-R Polysilicon RF Chokes & Ground-Station Link Margin (Milestone 4)",
         "cst_files": "Phase-II/05_Gautham_P_Sankar/models/04b_bias_network_test.cst",
         "5w1h": [
-            ("WHO", "Gautham P Sankar. Works in parallel to design & validate the electrostatic DC biasing network and sub-THz LEO link-budget model; hands off verified HfO2 layer + polysilicon bias line geometry to Aswin (Lead) for Stage 2D final integration, and integrates final Phase 2 gain/efficiency/AR numbers into the LEO link budget."),
-            ("WHAT", "(1) Model a realistic CMOS-compatible electrostatic bias network using a 20 nm ALD HfO2 gate oxide (eps_r = 25, breakdown safe at < 3.3 V) and high-resistivity polysilicon bias lines (R_sheet > 50 kOhm/sq) acting as RF chokes; (2) Prove negligible RF perturbation on S11, Gain, and Pattern; (3) Build a Python LEO-to-Earth / ISL link-budget & Faraday-rotation robustness analyzer for 244–280 GHz."),
-            ("WHY", "The base paper assumed idealized bulk conductivity without physical DC bias pads or routing, and a 300 nm SiO2 gate oxide requires >35–50 V (incompatible with 3.3 V satellite OBC CMOS logic). Worse, metallic DC bias lines act as parasitic antennas at 260 GHz unless replaced by high-sheet-resistance polysilicon RF chokes. Finally, the Phase 2 antenna must mathematically prove >10 dB link margin over 600 km LEO FSPL (>156 dB)."),
+            ("WHO", "Gautham P Sankar. Works in parallel to design & validate the electrostatic DC biasing network and Ground-Station-to-LEO sub-THz link budget; hands off verified HfO2 layer + polysilicon bias line geometry to Aswin (Lead) for Stage 2D final integration, and integrates final Phase 2 gain/efficiency/AR numbers into the Ground-Rx link budget."),
+            ("WHAT", "(1) Model a realistic CMOS-compatible electrostatic bias network using a 20 nm ALD HfO2 gate oxide (eps_r = 25, breakdown safe at < 3.3 V) and high-resistivity polysilicon bias lines (R_sheet > 50 kOhm/sq) acting as RF chokes; (2) Prove negligible RF perturbation on S11, Gain, and Pattern; (3) Build a Python Ground-Station Receiver (Rx) LEO downlink budget analyzer (modeling T_sys, tropospheric H2O/rain fade, Faraday margin, single-element >10.5 dBi vs 4x4/8x8 array scaling) across 244–280 GHz."),
+            ("WHY", "The base paper assumed idealized bulk conductivity without physical DC bias pads or routing, and 300 nm SiO2 requires >35–50 V (incompatible with 3.3 V CMOS controllers). Worse, metallic bias lines radiate parasitically at 260 GHz unless replaced by high-sheet-resistance polysilicon RF chokes. Per faculty guide direction focusing on the Ground Station antenna, we must prove Ground-Rx link closure over 600 km LEO FSPL (>156.3 dB) factoring ground noise temperature T_sys and tropospheric fade (without relying on space-only qualification claims)."),
             ("WHERE", "Your Workspace: Phase-II/05_Gautham_P_Sankar/ | Starter Model: models/04b_bias_network_test.cst | Tools & Kubo Tables: materials_and_tools/ | Papers: papers/ | Upload ALL results & leo_link_budget.py outputs to: Phase-II/05_Gautham_P_Sankar/results/."),
-            ("WHEN", "Stage 1 (Week 1–2): Validate HfO2 Vg-to-mu_c curve, test polysilicon choke RF isolation in 04b_bias_network_test.cst, and build scripts/leo_link_budget.py; Stage 2D: Adapt bias pads to final multi-gate/parasitic layout with Aswin and finalize link margins."),
-            ("HOW", "Add a thin 20 nm HfO2 gate dielectric layer (note: in CST, model effectively or via refined local mesh / thin-sheet approximation so Tet solver stays fast without million-cell aspect-ratio blowup!) + high-resistivity polysilicon micro-lines (width ~ 5–15 um, R_sheet >= 50 kOhm/sq -> sigma_poly = 1/(R_sheet * t_poly)) routed to chip edge DC pads, comparing S11 and Gain against the unbiased clone."),
+            ("WHEN", "Mid-Sprint Check (Dec 21, 2026): HfO2 Vg-to-mu_c curves + initial Ground-Rx link budget script. Stage 1 HARD DEADLINE (Dec 28, 2026): bias RF-isolation proof (<0.3 dB loss) + link budget CSVs uploaded to results/. Stage 2D final integration: Jan 2–4, 2027."),
+            ("HOW", "Add a thin 20 nm HfO2 gate dielectric layer (modeled efficiently via thin-sheet / equivalent capacitance or refined local mesh so Tet solver stays fast) + high-resistivity polysilicon micro-lines (width ~ 5–15 um, R_sheet >= 50 kOhm/sq -> sigma_poly = 1/(R_sheet * t_poly)) routed to edge DC pads in 04b_bias_network_test.cst. Then build results/leo_link_budget.py treating the Phase 2 antenna as the Ground Station Rx element (and N x N ground array)."),
         ],
         "in_scope": [
-            "Verify and extend the electrostatic gate-voltage model in scripts/kubo_graphene.py (20 nm HfO2, eps_r = 25, quantum capacitance series model) confirming Vg <= 3.3 V covers working mu_c states (0.0 to ~0.51 eV) and compute static leakage power (< 1 uW).",
+            "Verify and extend the electrostatic gate-voltage model in materials_and_tools/kubo_graphene.py (20 nm HfO2, eps_r = 25, quantum capacitance series model) confirming Vg <= 3.3 V covers working mu_c states (0.0 to ~0.51 eV) with static leakage power < 1 uW.",
             "Design high-resistivity polysilicon RF-choke bias traces (R_sheet >= 50 kOhm/sq) + corner/edge DC bond pads on 04b_bias_network_test.cst, ensuring minimal RF current leakage along bias lines.",
             "Solve CST thin-layer meshing safely: compare exact 20 nm HfO2 vs. equivalent thin dielectric / effective stack capacitance so simulation memory/runtime stays practical.",
-            "Write scripts/leo_link_budget.py modeling 244–280 GHz Free Space Path Loss (500–1200 km LEO slant range, nominal 600 km), atmospheric attenuation (< 3 dB/km window), rain/cloud fade, Faraday polarization loss factor (LP vs. Phase 2 CP AR < 3 dB), and SNR/data rate (>100 Gbps target check).",
+            "Write results/leo_link_budget.py modeling LEO-to-Ground Station Downlink (244–280 GHz, 500–1200 km slant range, nominal 600 km FSPL >156.3 dB): include Ground Rx system noise temperature (T_sys), tropospheric clear-sky + rain/water-vapor fade, Faraday polarization loss factor (LP vs. Phase 2 CP AR < 3 dB), and BOTH single-element (>10.5 dBi) AND 4x4 / 8x8 ground-station array scaling for multi-Gbps closure.",
         ],
         "out_of_scope": [
             "Do NOT replace high-R polysilicon RF chokes with standard copper/gold DC bias lines without inductive spiral/radial stub chokes — copper lines without chokes destroy the 260 GHz radiation pattern.",
             "Do NOT modify the core HR-Si substrate (3.0x3.0x0.20 mm), CPW port dimensions, or redesign Fidhil's AMC / Fathima's CP cuts / Gautham G's parasitic strips.",
-            "Do NOT claim link closure using fictional transmit power or unrealistic dish sizes — state realistic LEO CubeSat/6G transceiver assumptions (P_tx, T_sys, bandwidth, ground Rx gain) transparently.",
+            "Do NOT frame the Phase 2 verification around space-borne satellite qualification (atomic oxygen, LEO vacuum outgassing) — keep focus strictly on Ground Station / ESIM receiver performance and realistic satellite Tx EIRP assumptions.",
         ],
         "steps": [
             "Run python materials_and_tools/kubo_graphene.py and verify Vg vs. mu_c for 20 nm HfO2 (eps_r = 25) vs. Phase 1 300 nm SiO2 (eps_r = 3.9); export comparison curve to results/M5_vg_comparison.png.",
             "Open your pre-cloned starter Phase-II/05_Gautham_P_Sankar/models/04b_bias_network_test.cst.",
             "Add high-R polysilicon material (e.g., t_poly = 0.2 um, sigma = 1/(50e3 * 0.2e-6) = 100 S/m) and route 10 um wide bias traces from the patch/parasitic zones to edge DC pads (e.g., at X = +/-1.4 mm, Y = +1.4 mm), plus thin HfO2 gate dielectric / bottom gate electrode test.",
             "Run S11 and Farfield comparison between 'No Bias Network' vs. 'With HfO2 + Polysilicon Bias Network' and confirm resonance shift < 2% and gain degradation < 0.3 dB.",
-            "Develop scripts/leo_link_budget.py comparing Phase 1 Baseline (LP, 3.6–5.0 dBi, fixed beam) vs. Phase 2 Proposed (CP AR < 3 dB, >10.5 dBi, +/-35 deg tracking) across 500–1200 km LEO orbits.",
+            "Develop results/leo_link_budget.py with our Phase 2 antenna as the Ground Station Rx (single element >10.5 dBi AND 4x4/8x8 ground array), comparing Phase 1 LP vs. Phase 2 CP + +/-35 deg tracking across 500–1200 km LEO orbits.",
         ],
         "required_results": [
             ["HfO2 Gate Voltage & Power Curve", "Phase-II/05_Gautham_P_Sankar/results/M5_vg_vs_muc.csv & .png", "Proves Vg <= 3.3 V achieves mu_c >= 0.5 eV (vs >35 V for SiO2); static power < 1 uW"],
             ["RF Isolation / Perturbation Proof", "Phase-II/05_Gautham_P_Sankar/results/M5_bias_rf_comparison.csv & .png", "Overlay of S11 & Gain (Without vs. With Bias Lines): delta f_r < 2%, delta Gain < 0.3 dB"],
             ["Bias Line Current Suppression", "Phase-II/05_Gautham_P_Sankar/results/M5_bias_surface_current.png", "Surface current visual confirming RF chokes block 260 GHz leakage to DC pads"],
-            ["LEO 6G Link-Budget Script & CSV", "Phase-II/05_Gautham_P_Sankar/results/leo_link_budget.py & M5_link_budget_analysis.csv", "Quantitative link margin at 600 km (FSPL > 156 dB), comparing Phase 1 LP vs Phase 2 CP + Steering"],
+            ["Ground-Rx LEO Link-Budget Script & CSV", "Phase-II/05_Gautham_P_Sankar/results/leo_link_budget.py & M5_link_budget_analysis.csv", "Ground Station Rx link margin at 600 km (FSPL > 156.3 dB), including T_sys, rain/H2O fade, single-element vs 4x4/8x8 array scaling, and LP vs CP"],
         ],
-        "agent_prompt": """You are the CMOS Bias Network & LEO Link-Budget Validation Agent for Project Artemis (Phase 2), working for Gautham P Sankar.
+        "agent_prompt": """You are the CMOS Bias Network & Ground-Station Link-Budget Agent for Project Artemis (Phase 2), working for Gautham P Sankar.
 WORKSPACE: c:\\Users\\Aswin\\Local Drive\\artemis\\Phase-II\\05_Gautham_P_Sankar
-GOAL: (1) Design and verify a CMOS-compatible <3.3 V electrostatic bias network (20 nm ALD HfO2, eps_r=25 + high-resistivity polysilicon RF-choke lines R_sheet >= 50 kOhm/sq) in models/04b_bias_network_test.cst with negligible RF degradation (<0.3 dB gain loss, <2% freq shift); (2) Build results/leo_link_budget.py proving 244–280 GHz LEO link closure. Save all outputs in results/.
+GOAL: (1) Design and verify a CMOS-compatible <3.3 V electrostatic bias network (20 nm ALD HfO2, eps_r=25 + high-resistivity polysilicon RF-choke lines R_sheet >= 50 kOhm/sq) in models/04b_bias_network_test.cst with negligible RF degradation (<0.3 dB gain loss, <2% freq shift); (2) Build results/leo_link_budget.py with our Phase 2 antenna acting as the Ground Station Receiver (Rx) for 244–280 GHz LEO downlinks (including single-element >10.5 dBi and 4x4/8x8 array scaling). Save all outputs in results/.
 
 NON-NEGOTIABLE CONSTRAINTS (NEVER VIOLATE):
 1. Work ONLY inside Phase-II/05_Gautham_P_Sankar/models/. Never edit ../../prototypes/basepaper.cst.
 2. Frequency band is STRICTLY 244–280 GHz (sweep 220–290 GHz), units mm/GHz, HF Frequency Domain Solver.
 3. Bias traces MUST use high-resistivity polysilicon (R_sheet >= 50 kOhm/sq) or proven RF chokes — NEVER unchoked copper/gold DC wires connected to the radiating patch.
 4. Keep DC pads away from the CPW Waveguide Port 1 (Y = -1.5 mm) and maintain >= 94 um clearance between patch and CPW ground.
-5. Link budget assumptions (P_tx, BW, altitude 500–1200 km, atmospheric attenuation <3 dB/km, Faraday rotation) must match materials_and_tools/Project_Phase_1_Detailed_Report.md Section 2 & 5 and clearly separate Phase 1 vs. Phase 2 results.""",
+5. Link budget MUST model Ground Station Rx (T_sys, tropospheric H2O/rain fade, 500–1200 km LEO slant path, Faraday polarization loss, single-element vs array scaling) matching materials_and_tools/Project_Phase_1_Detailed_Report.md Section 2 & 5.""",
     },
 ]
 
@@ -684,9 +683,10 @@ def build_member_section(doc: Document, m: dict[str, Any], standalone: bool = Tr
             f"PROJECT ARTEMIS — PHASE 2 WORK ASSIGNMENT ({m['id']})",
             f"Assigned To: {m['name']}  |  {m['role']}",
             [
-                ("Project Title", "Multi-Reconfigurable Graphene Antenna with Metasurface Backing for Sub-THz Communications"),
+                ("Project Title", "Multi-Reconfigurable Graphene Antenna with Metasurface Backing for Sub-THz LEO Ground Stations"),
                 ("Assigned Member", f"{m['name']} ({m['role']})"),
                 ("Owned Track", m["track"]),
+                ("Sprint Deadlines", "Mid-Sprint Check: Dec 21, 2026 | Stage 1 Due: Dec 28, 2026 | Final Sign-Off: Jan 4, 2027"),
                 ("Target Band & Platform", "244–280 GHz (Sweep 220–290 GHz) | CST Studio Suite 2021 + Python Automation"),
                 ("Primary CST Deliverable(s)", m["cst_files"]),
                 ("Workspace Root", r"c:\Users\Aswin\Local Drive\artemis"),
@@ -762,8 +762,10 @@ def generate_master_doc() -> Path:
         "PROJECT ARTEMIS — PHASE 2 MASTER WORK ASSIGNMENT",
         "Controlled Engineering Specification, Anti-Drift Guardrails, 5W+1H & Required Deliverables (5 Members)",
         [
-            ("Project Title", "Multi-Reconfigurable Graphene Antenna with Metasurface Backing for Sub-THz Communications"),
+            ("Project Title", "Multi-Reconfigurable Graphene Antenna with Metasurface Backing for Sub-THz LEO Ground Stations"),
             ("Team (5 Members)", "Aswin V A (Lead), Fidhil Ashraf, Fathima Fitha, Gautham G Kumar, Gautham P Sankar"),
+            ("Application Focus", "Ground Station / ESIM Terminal Antenna Element (Option 1: Single-Element CST Core + Ground-Rx Array Link Budget)"),
+            ("Sprint Deadlines", "Mid-Sprint: Dec 21, 2026 | Stage 1 Hard Deadline: Dec 28, 2026 | Final Sign-Off: Jan 4, 2027"),
             ("Target Spectrum", "244–280 GHz Sub-THz Atmospheric Window (CST Sweep: 220–290 GHz)"),
             ("Faculty Guide & Institution", "Mr. Premkumar C. V. | Division of ECE, SOE, CUSAT"),
             ("Phase 1 Baseline Source", "prototypes/basepaper.cst & Results/Project_Phase_1_Detailed_Report.md (DO NOT MODIFY)"),

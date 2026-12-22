@@ -2,6 +2,8 @@
 
 **Role:** Beam-Steering & Parasitic Graphene Array Lead (Objective 2)  
 **Track:** Electronic Beam Steering (+/- 35 deg) via Parasitic Graphene Strips (Milestone 3)  
+**Application Focus:** 244–280 GHz Sub-THz Ground Station / ESIM Receiver Element for LEO Links  
+**Deadlines:** Mid-Sprint Dec 21, 2026 | **Stage 1 Due Dec 28, 2026** | **Final Sign-Off Jan 4, 2027**  
 **Assignment Brief (`.docx`):** `04_Gautham_G_Kumar_Work_Assignment.docx` *(read this first & give it to your AI agent)*
 
 ## Folder Contents

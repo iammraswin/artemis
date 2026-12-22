@@ -1,6 +1,7 @@
-# Project Artemis — Phase 2 Engineering Roadmap
-**Project:** Multi-Reconfigurable Graphene Antenna with Metasurface Backing for Sub-Terahertz Communications (244–280 GHz)  
-**Baseline Reference:** `prototypes/basepaper.cst` (Phase 1 Replicated Model: 246.5 / 268.5 / 270.5 GHz, LP, Fixed Broadside, Gain ~4.1–6.3 dBi, Efficiency <= 28%)
+# Project Artemis — Phase 2 Engineering Roadmap (Ground Station Focus)
+**Project:** Multi-Reconfigurable Graphene Antenna with Metasurface Backing for Sub-Terahertz LEO Ground Station / ESIM Terminals (244–280 GHz)  
+**Application Focus (Guide Direction):** Ground-Station / Earth-Station-in-Motion (ESIM) Sub-THz Receiver/Transceiver Unit Element (with array-scaling link budget for 600 km LEO downlinks)  
+**Baseline Reference:** `prototypes/basepaper.cst` (Phase 1 Replicated Model: 246.5 / 268.5 / 270.5 GHz, LP, Fixed Broadside, Gain ~3.35–5.00 dBi, Efficiency 45.7–58.0%)
 
 ---
 
@@ -52,7 +53,8 @@
 2. Sweep left/right strip states between $\mu_c = 0\text{ eV}$ (director) and $\mu_c = 1.0\text{ eV}$ (reflector).
 3. Verify main-lobe steering of $\pm 30^\circ$ to $\pm 40^\circ$ while preserving $S_{11} < -10\text{ dB}$ and gain $> 9\text{ dBi}$.
 
-### Milestone 4: CMOS-Compatible Bias Network & Full Integration (`05_artemis_phase2_final.cst`)
-1. Model the $20\text{ nm}$ ALD $\text{HfO}_2$ ($\varepsilon_r = 25$) gate dielectric and high-resistivity polysilicon bias lines ($R_{\text{sheet}} > 50\text{ k}\Omega/\Box$).
-2. Co-simulate all 4 innovations together across key operating states (Frequency $\times$ Polarization $\times$ Beam Angle).
-3. Export full Phase 2 verification plots and comparative metrics to `Results/Phase-2/`.
+### Milestone 4: CMOS-Compatible Bias Network, Ground-Rx Link Budget & Full Integration (`05_artemis_phase2_final.cst`)
+1. Model the $20\text{ nm}$ ALD $\text{HfO}_2$ ($\varepsilon_r = 25$) gate dielectric and high-resistivity polysilicon bias lines ($R_{\text{sheet}} > 50\text{ k}\Omega/\Box$) for $<3.3\text{ V}$ ground-terminal CMOS control.
+2. Build `leo_link_budget.py` with the Phase 2 antenna positioned as the **Ground Station Receiver (Rx)** (modeling $T_{\text{sys}}$, tropospheric $\text{H}_2\text{O}$/rain fade, Faraday immunity, and $4\times 4 / 8\times 8$ array-gain scaling over 600 km LEO slant paths).
+3. Co-simulate all 4 innovations together across key operating states (Frequency $\times$ Polarization $\times$ Beam Angle).
+4. Export full Phase 2 verification plots and comparative metrics to `Results/Phase-2/`.

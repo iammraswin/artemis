@@ -2,6 +2,8 @@
 
 **Role:** Circular Polarization & Asymmetric Gating Lead (Objective 1)  
 **Track:** Dynamic LP / LHCP / RHCP Reconfigurability via Asymmetric Gating (Milestone 2)  
+**Application Focus:** 244–280 GHz Sub-THz Ground Station / ESIM Receiver Element for LEO Links  
+**Deadlines:** Mid-Sprint Dec 21, 2026 | **Stage 1 Due Dec 28, 2026** | **Final Sign-Off Jan 4, 2027**  
 **Assignment Brief (`.docx`):** `03_Fathima_Fitha_Work_Assignment.docx` *(read this first & give it to your AI agent)*
 
 ## Folder Contents

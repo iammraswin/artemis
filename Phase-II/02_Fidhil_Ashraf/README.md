@@ -2,6 +2,8 @@
 
 **Role:** Metasurface & Surface-Wave Suppression Lead (Objective 3)  
 **Track:** DGS Ground Slots + AMC Metasurface Backing (Milestone 1)  
+**Application Focus:** 244–280 GHz Sub-THz Ground Station / ESIM Receiver Element for LEO Links  
+**Deadlines:** Mid-Sprint Dec 21, 2026 | **Stage 1 Due Dec 28, 2026** | **Final Sign-Off Jan 4, 2027**  
 **Assignment Brief (`.docx`):** `02_Fidhil_Ashraf_Work_Assignment.docx` *(read this first & give it to your AI agent)*
 
 ## Folder Contents

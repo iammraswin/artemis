@@ -1,7 +1,9 @@
 # Gautham P Sankar (M5) — Phase 2 Workspace
 
-**Role:** CMOS Bias Network & LEO Link-Budget Validation Lead (Objective 4)  
-**Track:** 20 nm ALD HfO2 Gate Stack, High-R Polysilicon RF Chokes & LEO System Link Margin (Milestone 4)  
+**Role:** CMOS Bias Network & Ground-Rx Link-Budget Validation Lead (Objective 4)  
+**Track:** 20 nm ALD HfO2 Gate Stack, High-R Polysilicon RF Chokes & Ground-Station Link Margin (Milestone 4)  
+**Application Focus:** 244–280 GHz Sub-THz Ground Station / ESIM Receiver Element for LEO Links  
+**Deadlines:** Mid-Sprint Dec 21, 2026 | **Stage 1 Due Dec 28, 2026** | **Final Sign-Off Jan 4, 2027**  
 **Assignment Brief (`.docx`):** `05_Gautham_P_Sankar_Work_Assignment.docx` *(read this first & give it to your AI agent)*
 
 ## Folder Contents

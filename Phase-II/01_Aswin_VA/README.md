@@ -2,6 +2,8 @@
 
 **Role:** Team Lead, System Architect, Automation & Final Integration  
 **Track:** Master Integration, CST Automation & Full Co-Simulation (Milestone 0 & 4)  
+**Application Focus:** 244–280 GHz Sub-THz Ground Station / ESIM Receiver Element for LEO Links  
+**Deadlines:** Mid-Sprint Dec 21, 2026 | **Stage 1 Due Dec 28, 2026** | **Final Sign-Off Jan 4, 2027**  
 **Assignment Brief (`.docx`):** `01_Aswin_VA_Work_Assignment.docx` *(read this first & give it to your AI agent)*
 
 ## Folder Contents

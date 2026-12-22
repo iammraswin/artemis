@@ -89,8 +89,10 @@ MEMBER_RESOURCES = {
 }
 
 
-def clone_minimal_cst(dst_cst: Path) -> None:
+def clone_minimal_cst(dst_cst: Path, overwrite: bool = False) -> None:
     """Copy basepaper.cst and its Model/ folder (~4.9 MB) without 350 MB result cache."""
+    if dst_cst.exists() and not overwrite:
+        return
     dst_cst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(BASE_CST, dst_cst)
     dst_folder = dst_cst.with_suffix("")
@@ -154,6 +156,8 @@ def populate_member_folder(member_spec: dict) -> None:
         "",
         f"**Role:** {member_spec['role']}  ",
         f"**Track:** {member_spec['track']}  ",
+        "**Application Focus:** 244–280 GHz Sub-THz Ground Station / ESIM Receiver Element for LEO Links  ",
+        "**Deadlines:** Mid-Sprint Dec 21, 2026 | **Stage 1 Due Dec 28, 2026** | **Final Sign-Off Jan 4, 2027**  ",
         f"**Assignment Brief (`.docx`):** `{member_spec['filename']}` *(read this first & give it to your AI agent)*",
         "",
         "## Folder Contents",
