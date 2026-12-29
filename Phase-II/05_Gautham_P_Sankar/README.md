@@ -2,7 +2,7 @@
 
 **Role:** CMOS Bias Network & Ground-Rx Link-Budget Validation Lead (Objective 4)  
 **Track:** 20 nm ALD HfO2 Gate Stack, High-R Polysilicon RF Chokes & Ground-Station Link Margin (Milestone 4)  
-**Application Focus:** 244–280 GHz Sub-THz Ground Station / ESIM Receiver Element for LEO Links  
+**Application Focus:** 244–280 GHz 6G & Future Sub-THz LEO Ground Station / ESIM **Off-Chip** Antenna Element (Fused Silica / Quartz)  
 **Deadlines:** Mid-Sprint Dec 21, 2026 | **Stage 1 Due Dec 28, 2026** | **Final Sign-Off Jan 4, 2027**  
 **Assignment Brief (`.docx`):** `05_Gautham_P_Sankar_Work_Assignment.docx` *(read this first & give it to your AI agent)*
 
@@ -17,4 +17,4 @@
 - **`papers/`**: Curated research papers specific to your track + Base Paper.
 - **`results/`**: Upload all exported CSVs and PNG plots here (see `results/UPLOAD_RESULTS_HERE.md`).
 
-> **CRITICAL REMINDER:** Target band is strictly **244–280 GHz** (CST sweep **220–290 GHz**), on **200 um HR-Si** ($arepsilon_r = 11.9$), using **Kubo electrostatic graphene tuning** (no PIN diodes/varactors).
+> **CRITICAL REMINDER:** Target band is strictly **244–280 GHz** (CST sweep **220–290 GHz**), on **100 um off-chip Fused Silica / Quartz** ($\varepsilon_r = 3.78$, $\tan\delta = 0.0004$), using **Kubo electrostatic graphene tuning** via 20 nm ALD $\text{HfO}_2$ (no PIN diodes/varactors).

@@ -102,7 +102,7 @@ def configure_document(doc: Document, header_label: str) -> None:
         footer = section.footer
         fp = footer.paragraphs[0]
         fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        frun = fp.add_run("SOE, CUSAT — Multi-Reconfigurable Sub-THz Ground Station Antenna (244–280 GHz) — Phase 2 Specification")
+        frun = fp.add_run("SOE, CUSAT — Multi-Reconfigurable Off-Chip Sub-THz Ground Station Antenna (244–280 GHz) — Phase 2 Specification")
         frun.font.name = "Calibri"
         frun.font.size = Pt(8.5)
         frun.font.color.rgb = MUTED_TEXT
@@ -349,9 +349,9 @@ GLOBAL_CONSTRAINTS = [
     "NEVER modify Phase 1 baseline files (prototypes/basepaper.cst or Phase-1/Phase-I Report/*). Work ONLY inside your assigned folder Phase-II/<Your_Folder>/ using the cloned starter model in models/.",
     "STRICT FREQUENCY LOCK: Target operating window is 244–280 GHz (Sub-THz, centered near 260 GHz); CST simulation sweep MUST remain 220–290 GHz. Do NOT drift to 28 GHz Ka-band, 5.8 GHz, or 1–10 THz optical regimes.",
     "STRICT TUNING MECHANISM LOCK: All dynamic reconfiguration MUST use electrostatic graphene chemical potential modulation (mu_c = 0.0 to 1.0 eV). NEVER introduce PIN diodes, varactors, RF-MEMS, or mechanical switches (they fail >200 GHz).",
-    "STRICT MAIN SUBSTRATE & COORDINATE LOCK: Main chip substrate is 3.0 x 3.0 x 0.20 mm High-Resistivity Silicon (eps_r = 11.9, tanD = 0.004 @ 250 GHz) over X = [-1.5, 1.5] mm, Y = [-1.5, 1.5] mm, Z = [0, 0.2] mm. Units MUST stay mm and GHz.",
+    "STRICT MAIN SUBSTRATE & COORDINATE LOCK (OFF-CHIP QUARTZ): Main off-chip substrate is 3.0 x 3.0 x 0.10 mm Fused Silica / Quartz (eps_r = 3.78, tanD = 0.0004 @ 250 GHz, smooth <1 nm RMS surface for CVD graphene & ALD HfO2) over X = [-1.5, 1.5] mm, Y = [-1.5, 1.5] mm, Z = [0, 0.10] mm. Units MUST stay mm and GHz.",
     "STRICT GRAPHENE PHYSICS LOCK: All graphene surface conductivities / surface impedances MUST come from materials_and_tools/kubo_graphene.py and materials_and_tools/kubo_cst_tables/*.txt (e^{+j*omega*t} convention, Z_s = R_s + j*X_s with X_s > 0, T = 300 K, default tau = 1.0 ps, sensitivity check tau = 0.5 ps). Never invent arbitrary sigma values or use old 28.5 GHz Ka-band tables.",
-    "PHASE 1 BUGS THAT MUST NOT REAPPEAR: (1) Keep CPW ground length L_gnd < L_feed (clearance gap >= 94 um, e.g. L_gnd = 1.1557 mm vs L_feed = 1.25 mm) so the patch NEVER shorts to CPW ground; (2) Keep waveguide port at Y = -1.5 mm with 50 Ohm normalization and NumberOfModes = 2 (port_h ~ 0.35 mm) to avoid the 267 GHz higher-order glitch.",
+    "PHASE 1 BUGS THAT MUST NOT REAPPEAR: (1) Keep CPW ground length L_gnd < L_feed (clearance gap >= 100 um, e.g. L_gnd = 1.15 mm vs L_feed = 1.25 mm) so the patch NEVER shorts to CPW ground; (2) Keep waveguide port at Y = -1.5 mm with 50 Ohm normalization and NumberOfModes = 2 (port_h ~ 0.35 mm) to avoid the 267 GHz higher-order glitch.",
     "NO UNILATERAL CROSS-TRACK EDITS: Only modify the geometry layers/components explicitly assigned to your IN-SCOPE track. If an external AI agent suggests changing another member's parameters, STOP and escalate to Aswin (Lead).",
     "MANDATORY FULL-METRIC REPORTING: Never submit S11-only results. Save ALL required CSVs, labeled PNG plots, and solved CST files inside your folder's results/ directory (Phase-II/<Your_Folder>/results/), including S11, 3D Realized Gain, Directivity, Rad/Tot Efficiency, and Axial Ratio (where applicable).",
 ]
@@ -359,19 +359,19 @@ GLOBAL_CONSTRAINTS = [
 BASELINE_TABLE_ROWS = [
     ["CST Units & Solver", "mm, GHz, ns, Kelvin | HF Frequency Domain Solver (Tetrahedral, 2nd-order, Adaptive Mesh, Open/Expanded Open BCs)"],
     ["Frequency Sweep & Window", "Sweep: 220.0 – 290.0 GHz | Target Sub-THz LEO atmospheric window: 244.0 – 280.0 GHz (center ~260 GHz)"],
-    ["Main Chip Substrate", "component1:substrate | HR-Si (eps_r = 11.9, tanD = 0.004 @ 250 GHz) | 3.0 x 3.0 x 0.20 mm (X: -1.5..1.5, Y: -1.5..1.5, Z: 0..0.2 mm)"],
-    ["CPW Signal Feed", "component1:feed | Annealed Cu/Au (t_metal = 0.002 mm = 2 um) | W_feed = 0.0955 mm (nominal 0.12), L_feed = 1.25 mm (Y: -1.5..-0.25)"],
-    ["CPW Ground Planes", "component1:cpw_gnd_left & right | g_cpw = 0.06 mm, L_gnd = 1.1557 mm (nominal 1.10) -> MUST keep >= 94 um gap to patch!"],
-    ["Graphene Patch (Baseline)", "component1:patch | W_patch = 0.6305 mm (nom. 0.60), L_patch = 0.4692 mm (nom. 0.50) | Y: -0.25..+0.2192 mm, Z: 0.20..0.202 mm"],
+    ["Main Off-Chip Substrate", "component1:substrate | Fused Silica / Quartz (eps_r = 3.78, tanD = 0.0004 @ 250 GHz) | 3.0 x 3.0 x 0.10 mm (X: -1.5..1.5, Y: -1.5..1.5, Z: 0..0.10 mm)"],
+    ["CPW Signal Feed", "component1:feed | Annealed Cu/Au (t_metal = 0.002 mm = 2 um) | Starting nom. W_feed = 0.20 mm (alt 0.24), L_feed = 1.25 mm (Y: -1.5..-0.25), Z0 ~ 49.5 Ohm"],
+    ["CPW Ground Planes", "component1:cpw_gnd_left & right | g_cpw = 0.015 mm (alt 0.020), L_gnd = 1.15 mm -> MUST keep >= 100 um gap to patch!"],
+    ["Graphene Patch (Phase 2 Nom.)", "component1:patch | Starting nom. W_patch = 0.37 mm, L_patch = 0.24 mm (tune in CST for Xs>0) | Z: 0.10..0.102 mm"],
     ["Waveguide Port 1", "ymin face (Y = -1.5 mm) | port_w = 0.24 mm, port_h = 0.35 mm (Phase 1 fix), 2 modes, 50 Ohm auto-normalized"],
     ["Graphene Kubo Table (260 GHz)", "mu_c=0.0 eV -> Zs=239.8+j381.6 Ohm (Vg=0 V) | 0.5 eV -> Zs=17.0+j27.8 Ohm (Vg=3.16 V) | 1.0 eV -> Zs=8.5+j13.9 Ohm"],
-    ["Phase 1 Baseline Performance", "LP fixed broadside/tilted | f_r = 246.5 / 268.5 / 270.5 GHz | G_real = 3.35–5.00 dBi | eta_rad = 45.7–58.0% | Back-hemisphere tilt"],
+    ["Phase 1 On-Chip Ref. (Untouched)", "HR-Si (eps_r=11.9, 0.20 mm) | LP fixed | f_r = 246.5 / 268.5 / 270.5 GHz | G_real = 3.35–5.00 dBi | eta_rad = 45.7–58.0% | Back-lobe tilt"],
 ]
 
 MASTER_SCHEDULE_ROWS = [
     ["Stage 0 (Dec 14–16)", "All Members + Aswin", "Verify Phase-II/01..05/ folders, starter CST clones & Kubo tables", "Frozen baseline check & parameter lock"],
     ["Mid-Sprint (Dec 21, 2026)", "Fidhil, Fathima, Gautham G, Gautham P", "Share initial geometry & preliminary curves (AMC phase / CP / steering / bias)", "No port glitches or ground shorts; band locked 244–280 GHz"],
-    ["Stage 1 HARD DEADLINE (Dec 28, 2026)", "All 4 Track Leads", "Complete standalone CST models & upload ALL CSVs + PNGs to results/", "All track KPIs met (Eff>=65%, Gain>10.5 dBi, AR<3 dB, +/-35 deg, Vg<=3.3 V)"],
+    ["Stage 1 HARD DEADLINE (Dec 28, 2026)", "All 4 Track Leads", "Complete standalone CST models & upload ALL CSVs + PNGs to results/", "All track KPIs met (Eff>=75%, Gain>10.5 dBi, AR<3 dB, +/-35 deg, Vg<=3.3 V)"],
     ["Stage 2A–2C (Dec 29–Jan 2)", "Aswin + Track Leads", "Sequential integration into 05_artemis_phase2_final.cst (DGS+AMC -> CP -> Steering)", "Preserved combined Gain, AR < 3 dB, and +/-35 deg steering"],
     ["Stage 2D / FINAL SIGN-OFF (Jan 4, 2027)", "Aswin + Gautham P + All", "Integrate 20 nm HfO2 + polysilicon bias, full sweep & Ground-Rx LEO link budget", "Complete Phase 2 verification pack & array-scaled Ground-Rx link margin"],
 ]
@@ -393,7 +393,7 @@ MEMBERS: list[dict[str, Any]] = [
         "5w1h": [
             ("WHO", "Aswin V A (Team Lead & System Integrator). Receives verified subsystem geometries/CSVs from Fidhil (DGS+AMC), Fathima (CP gating), Gautham G (beam-steering), and Gautham P (bias network + link budget); enforces global architectural consistency across all 5 members."),
             ("WHAT", "Maintain the Python/CST automation stack (kubo_graphene.py, cst_driver.py), lock shared dimensional/material interfaces, verify Phase 1 baseline export, and sequentially integrate all 4 subsystem designs into the unified co-simulated Phase 2 antenna (05_artemis_phase2_final.cst)."),
-            ("WHY", "Combining 4 independent electromagnetic modifications (DGS+AMC, dual-gate CP, parasitic directors, HfO2 bias chokes) creates strong mutual coupling on a 3x3 mm chip. Without centralized parameter locking, automated state sweeps, and sequential merge verification, subsystem optimizations will detune each other."),
+            ("WHY", "Combining 4 independent electromagnetic modifications (DGS+AMC, dual-gate CP, parasitic directors, HfO2 bias chokes) creates strong mutual coupling on a 3x3 mm off-chip Quartz substrate. Without centralized parameter locking, automated state sweeps, and sequential merge verification, subsystem optimizations will detune each other."),
             ("WHERE", "Member Workspace: Phase-II/01_Aswin_VA/ (models/, materials_and_tools/, papers/, results/) | Repo Scripts: scripts/cst_driver.py, scripts/kubo_graphene.py | Final Outputs: Phase-II/01_Aswin_VA/results/ & Results/Phase-2/."),
             ("WHEN", "Stage 0 (Dec 14–16): baseline verification; Mid-Sprint Check (Dec 21, 2026); Stage 1 Gate (Dec 28, 2026); Stage 2 Sequential Merge (Dec 29–Jan 2); Final Ground-Station Sign-Off (Jan 4, 2027)."),
             ("HOW", "Use CST 2021 bundled Python 3.6 (cst.interface / cst.results) and VBA history macros via cst_driver.py to clone, parameterize, run multi-state sweeps, and extract S11, AR, Gain, Directivity, and Efficiency into standardized CSVs and comparative charts."),
@@ -409,13 +409,13 @@ MEMBERS: list[dict[str, Any]] = [
         "out_of_scope": [
             "Do NOT bypass a teammate's subsystem design with ad-hoc geometry hacks; log interface adjustments and sync with the owning member.",
             "Do NOT modify prototypes/basepaper.cst or Phase-1/Phase-I Report files.",
-            "Do NOT relax any Phase 2 KPI threshold (e.g. accepting AR > 3 dB or efficiency < 65%) without documented root-cause analysis and team sign-off.",
+            "Do NOT relax any Phase 2 KPI threshold (e.g. accepting AR > 3 dB or efficiency < 75%) without documented root-cause analysis and team sign-off.",
         ],
         "steps": [
             "Update materials_and_tools/cst_driver.py (and repo scripts/cst_driver.py) to add 1D Axial Ratio / Efficiency / Peak Gain export helpers.",
             "Open your pre-cloned starter models/00_baseline_check.cst, run a clean single-state verification solve (run_id=0), and export baseline reference metrics to results/.",
             "Share the 220–290 GHz Kubo CSV & CST impedance tables (already staged in every member's materials_and_tools/kubo_cst_tables/).",
-            "Perform Integration 2A: Import Fidhil's verified DGS+AMC geometry into 05_artemis_phase2_final.cst and verify S11, Gain > 10.5 dBi, Efficiency >= 65%.",
+            "Perform Integration 2A: Import Fidhil's verified DGS+AMC geometry into 05_artemis_phase2_final.cst and verify S11, Gain > 10.5 dBi, Efficiency >= 75%.",
             "Perform Integration 2B: Apply Fathima's CP gating cuts and (mu_cx, mu_cy) states; re-tune gap/bias offsets to preserve AR < 3 dB over the AMC backing.",
             "Perform Integration 2C: Place Gautham G's parasitic graphene strips; sweep (mu_L, mu_R) in {0.0, 1.0} eV and verify +/-30 to +/-40 deg beam steering.",
             "Perform Integration 2D: Integrate Gautham P's 20 nm HfO2 + high-R polysilicon bias lines; run final full-matrix verification and generate comparative Phase 1 vs Phase 2 report charts.",
@@ -423,7 +423,7 @@ MEMBERS: list[dict[str, Any]] = [
         "required_results": [
             ["Automated Baseline Extraction", "Phase-II/01_Aswin_VA/results/baseline_s11.csv + baseline_metrics.csv", "Exact match with Phase 1 reported resonances (246.5, 268.5, 270.5 GHz)"],
             ["Unified Co-Simulated CST Model", "Phase-II/01_Aswin_VA/models/05_artemis_phase2_final.cst", "Zero port glitches, zero ground shorts, mesh converged (<0.01 delta S)"],
-            ["Multi-State Performance Matrix", "Phase-II/01_Aswin_VA/results/final_state_matrix.csv", "Covers Freq x Pol (LP/LHCP/RHCP) x Scan (-35/0/+35 deg): S11 < -10 dB, AR < 3 dB, Gain > 10.5 dBi, eta_rad >= 65%"],
+            ["Multi-State Performance Matrix", "Phase-II/01_Aswin_VA/results/final_state_matrix.csv", "Covers Freq x Pol (LP/LHCP/RHCP) x Scan (-35/0/+35 deg): S11 < -10 dB, AR < 3 dB, Gain > 10.5 dBi, eta_rad >= 75%"],
             ["Phase 1 vs. Phase 2 Benchmark Plots", "Phase-II/01_Aswin_VA/results/fig_comparison_*.png", "Overlaid S11, Gain vs Freq, Efficiency vs Freq, AR vs Freq, and Polar Steering Cuts"],
         ],
         "agent_prompt": """You are the Lead Systems & CST Automation Agent for Project Artemis (Phase 2), working for Aswin V A.
@@ -433,7 +433,7 @@ GOAL: Maintain automation scripts (materials_and_tools/cst_driver.py, kubo_graph
 NON-NEGOTIABLE CONSTRAINTS (NEVER VIOLATE):
 1. Never modify ../../prototypes/basepaper.cst or ../../Phase-1/Phase-I Report/*. Work only inside Phase-II/01_Aswin_VA/models/ and scripts/.
 2. Keep frequency band strictly 244–280 GHz (sweep 220–290 GHz), units mm/GHz, 50 Ohm waveguide port (2 modes), HF Frequency Domain Solver (Tetrahedral).
-3. Keep main substrate as 3.0x3.0x0.20 mm HR-Si (eps_r=11.9, tanD=0.004) and CPW clearance L_gnd < L_feed (>= 94 um gap).
+3. Keep main off-chip substrate as 3.0x3.0x0.10 mm Fused Silica/Quartz (eps_r=3.78, tanD=0.0004) and CPW clearance L_gnd < L_feed (>= 100 um gap).
 4. All graphene conductivities/surface impedances must come from materials_and_tools/kubo_graphene.py (e^{+j*omega*t} convention). Never use PIN diodes or varactors.
 5. Do not report S11 alone; always export S11, Realized Gain, Directivity, Rad/Tot Efficiency, and Axial Ratio into results/.
 
@@ -449,22 +449,22 @@ FIRST TASK: Upgrade cst_driver.py to support run_id lookup and farfield metric e
         "cst_files": "Phase-II/02_Fidhil_Ashraf/models/01_amc_unitcell.cst, Phase-II/02_Fidhil_Ashraf/models/02_dgs_amc_antenna.cst",
         "5w1h": [
             ("WHO", "Fidhil Ashraf. Reports verified DGS + AMC geometry parameters and performance to Aswin (Lead) for Stage 2A integration; provides the bottom reflection environment that Fathima and Gautham G's top-layer designs must operate above."),
-            ("WHAT", "Design (1) a periodic Artificial Magnetic Conductor (AMC) unit cell exhibiting 0 deg (+/- 90 deg) reflection phase across 244–280 GHz, and (2) periodic sub-wavelength Defected Ground Structure (DGS) slots / backing beneath the 200 um HR-Si chip to eliminate TM0 surface waves and backward radiation."),
-            ("WHY", "Phase 1 CST diagnostics proved that the unbacked 200 um HR-Si chip (eps_r = 11.9, h/lambda_g ~ 0.6) radiates heavily into the -Z substrate hemisphere (main lobe theta = 122–127 deg), trapping >50–70% of power, limiting realized gain to 3.35–5.00 dBi and efficiency to 45.7–58.0%. For a Ground Station / ESIM receiver, -Z leakage picks up 290 K ground thermal noise and multipath interference—requiring FTBR > 15 dB, efficiency >= 65%, and gain > 10.5 dBi."),
+            ("WHAT", "Design (1) a periodic Artificial Magnetic Conductor (AMC) unit cell exhibiting 0 deg (+/- 90 deg) reflection phase across 244–280 GHz, and (2) periodic sub-wavelength Defected Ground Structure (DGS) slots / backing beneath the 100 um off-chip Fused Silica/Quartz substrate to suppress residual substrate modes and backward radiation."),
+            ("WHY", "Phase 1 CST diagnostics proved that the unbacked on-chip 200 um HR-Si design (eps_r = 11.9, h/lambda_g ~ 0.6) radiated heavily into the -Z substrate hemisphere (main lobe theta = 122–127 deg), trapping >50–70% of power, limiting realized gain to 3.35–5.00 dBi and efficiency to 45.7–58.0%. For a Ground Station / ESIM receiver, -Z leakage picks up 290 K ground thermal noise and multipath interference—requiring FTBR > 15 dB, efficiency >= 75%, and gain > 10.5 dBi."),
             ("WHERE", "Your Workspace: Phase-II/02_Fidhil_Ashraf/ | Starter Model: models/02_dgs_amc_antenna.cst | Unit Cell: models/01_amc_unitcell.cst | Tools & Kubo Tables: materials_and_tools/ | Papers: papers/ | Upload ALL results to: Phase-II/02_Fidhil_Ashraf/results/."),
             ("WHEN", "Mid-Sprint Check (Dec 21, 2026): verified 01_amc_unitcell.cst (+/-90 deg reflection phase across 244–280 GHz). Stage 1 HARD DEADLINE (Dec 28, 2026): completed 02_dgs_amc_antenna.cst + all CSV/PNGs uploaded to results/. Stage 2A merge: Dec 29, 2026."),
-            ("HOW", "Use Floquet / Unit-Cell boundaries with Zmax Floquet port de-embedded to the AMC surface for 01_amc_unitcell.cst. Then tile a finite NxN AMC array (e.g., 5x5 or 6x6 within/aligned to 3.0x3.0 mm footprint) on Rogers RT/duroid 5880 (eps_r = 2.20, tanD = 0.0009, h = 100 um) or Fused Quartz (eps_r = 3.78) beneath the HR-Si chip + DGS ground slots in 02_dgs_amc_antenna.cst."),
+            ("HOW", "Use Floquet / Unit-Cell boundaries with Zmax Floquet port de-embedded to the AMC surface for 01_amc_unitcell.cst. Then tile a finite NxN AMC array (e.g., 5x5 or 6x6 within/aligned to 3.0x3.0 mm footprint) on Rogers RT/duroid 5880 (eps_r = 2.20, tanD = 0.0009, h = 100 um) or Fused Quartz (eps_r = 3.78) beneath the 100 um Fused Silica/Quartz substrate + DGS ground slots in 02_dgs_amc_antenna.cst."),
         ],
         "in_scope": [
             "Design and optimize the AMC unit cell (square patch, Jerusalem cross, or slotted square) in 01_amc_unitcell.cst for 0 deg reflection phase centered near 260–262 GHz and +/-90 deg phase bandwidth covering 244–280 GHz.",
             "Choose and validate the AMC backing dielectric from the approved Phase 1 Appendix B list: Rogers RT/duroid 5880 (eps_r = 2.20, tanD = 0.0009, h_amc ~ 80–150 um) or Fused Quartz (eps_r = 3.78, tanD = 0.0001).",
             "Add periodic DGS slots (dumbbell/split-ring/meander slots) to suppress TM0 surface wave propagation without breaking the CPW 50 Ohm ground return path near the port.",
-            "Evaluate finite AMC array size (e.g., 4x4, 5x5, 6x6) and spacing/air-gap or adhesive layer beneath Z = 0 of the HR-Si chip to redirect the -Z lobe into +Z broadside (theta = 0 deg).",
+            "Evaluate finite AMC array size (e.g., 4x4, 5x5, 6x6) and spacing/air-gap or adhesive layer beneath Z = 0 of the Quartz substrate to redirect the -Z lobe into +Z broadside (theta = 0 deg).",
         ],
         "out_of_scope": [
             "Do NOT segment, truncate, or cut the top graphene patch (component1:patch) — keep it as the unsegmented baseline radiator (polarization is Fathima's track).",
             "Do NOT add parasitic side strips beside the patch (beam steering is Gautham G's track).",
-            "Do NOT alter the HR-Si chip dimensions (3.0 x 3.0 x 0.20 mm), CPW feed width/gap, or waveguide port settings.",
+            "Do NOT alter the off-chip Quartz substrate dimensions (3.0 x 3.0 x 0.10 mm), CPW feed width/gap, or waveguide port settings.",
             "Do NOT use PIN diodes or active lumped switches inside the AMC unit cells.",
         ],
         "steps": [
@@ -478,19 +478,19 @@ FIRST TASK: Upgrade cst_driver.py to support run_id lookup and farfield metric e
         "required_results": [
             ["AMC Unit-Cell Reflection Phase", "Phase-II/02_Fidhil_Ashraf/results/M2_amc_reflection_phase.csv & .png", "0 deg crossing in 258–265 GHz; [-90, +90] deg bandwidth >= 244–280 GHz; |S11| >= -0.5 dB"],
             ["S11 Return Loss (Backed Antenna)", "Phase-II/02_Fidhil_Ashraf/results/M2_dgs_amc_s11.csv & .png", "S11 < -10 dB across target band (min <= -20 dB near 260 GHz)"],
-            ["Radiation & Total Efficiency", "Phase-II/02_Fidhil_Ashraf/results/M2_dgs_amc_efficiency.csv", "Radiation Efficiency eta_rad >= 65% (up from 45.7–58.0% / <=28%) across 244–280 GHz"],
+            ["Radiation & Total Efficiency", "Phase-II/02_Fidhil_Ashraf/results/M2_dgs_amc_efficiency.csv", "Radiation Efficiency eta_rad >= 75% (up from 45.7–58.0% / <=28%) across 244–280 GHz"],
             ["Peak Realized Gain & Pattern", "Phase-II/02_Fidhil_Ashraf/results/M2_dgs_amc_farfield_*.png", "Peak Realized Gain > 10.5 dBi in +Z broadside (theta ~ 0 deg); Front-to-Back Ratio > 15 dB; SLL < -10 dB"],
-            ["Surface Wave / E-Field Proof", "Phase-II/02_Fidhil_Ashraf/results/M2_efield_suppression.png", "Before vs. After cross-section E-field showing suppressed silicon edge/backside leakage"],
+            ["Surface Wave / E-Field Proof", "Phase-II/02_Fidhil_Ashraf/results/M2_efield_suppression.png", "Before vs. After cross-section E-field showing suppressed substrate edge/backside leakage"],
         ],
         "agent_prompt": """You are the Metasurface & DGS Design Agent for Project Artemis (Phase 2), working for Fidhil Ashraf.
 WORKSPACE: c:\\Users\\Aswin\\Local Drive\\artemis\\Phase-II\\02_Fidhil_Ashraf
-GOAL: Eliminate substrate wave trapping in the 200 um HR-Si chip by designing (1) an AMC unit cell (models/01_amc_unitcell.cst) with 0 +/- 90 deg reflection phase across 244–280 GHz, and (2) DGS slots + finite AMC backing (starter model: models/02_dgs_amc_antenna.cst) achieving Rad. Efficiency >= 65%, Peak Realized Gain > 10.5 dBi, and broadside theta ~ 0 deg radiation. Upload all CSVs/PNGs to results/.
+GOAL: Suppress substrate wave leakage in the 100 um off-chip Fused Silica/Quartz antenna by designing (1) an AMC unit cell (models/01_amc_unitcell.cst) with 0 +/- 90 deg reflection phase across 244–280 GHz, and (2) DGS slots + finite AMC backing (starter model: models/02_dgs_amc_antenna.cst) achieving Rad. Efficiency >= 75%, Peak Realized Gain > 10.5 dBi, and broadside theta ~ 0 deg radiation. Upload all CSVs/PNGs to results/.
 
 NON-NEGOTIABLE CONSTRAINTS (NEVER VIOLATE):
 1. Work ONLY inside Phase-II/02_Fidhil_Ashraf/models/. Never edit ../../prototypes/basepaper.cst.
 2. Frequency band is STRICTLY 244–280 GHz (sweep 220–290 GHz), units mm/GHz, HF Frequency Domain Solver.
-3. Do NOT modify the top graphene patch geometry, add parasitic side strips, or change HR-Si (3.0x3.0x0.20 mm, eps_r=11.9, tanD=0.004).
-4. Keep CPW ground length L_gnd < L_feed (>= 94 um clearance to patch) and keep Waveguide Port 1 at Y = -1.5 mm (50 Ohm, 2 modes) clear of any bottom ground shorting.
+3. Do NOT modify the top graphene patch geometry, add parasitic side strips, or change Fused Silica/Quartz (3.0x3.0x0.10 mm, eps_r=3.78, tanD=0.0004).
+4. Keep CPW ground length L_gnd < L_feed (>= 100 um clearance to patch) and keep Waveguide Port 1 at Y = -1.5 mm (50 Ohm, 2 modes) clear of any bottom ground shorting.
 5. Approved AMC backing substrates ONLY: Rogers RT/duroid 5880 (eps_r=2.20, tanD=0.0009) or Fused Quartz (eps_r=3.78, tanD=0.0001). Passive metallic/graphene AMC cells only—no PIN diodes. Use graphene data from materials_and_tools/kubo_cst_tables/.
 6. Save ALL required plots/CSVs into results/: AMC reflection phase, S11, Rad/Tot Efficiency, 3D Gain, E/H polar cuts, and FTBR > 15 dB.""",
     },
@@ -506,7 +506,7 @@ NON-NEGOTIABLE CONSTRAINTS (NEVER VIOLATE):
             ("WHO", "Fathima Fitha. Works in parallel on the cloned baseline geometry and delivers the verified dual-gated/segmented graphene patch topology and (mu_cx, mu_cy) switching table to Aswin (Lead) for Stage 2B integration onto the DGS+AMC stack."),
             ("WHAT", "Transform the linearly polarized baseline graphene patch into a dynamically polarization-reconfigurable radiator switching between Linear Polarization (LP), Left-Hand Circular Polarization (LHCP), and Right-Hand Circular Polarization (RHCP) via asymmetric electrostatic gating (mu_cx != mu_cy)."),
             ("WHY", "A sub-THz LEO Ground Station / ESIM terminal receives downlinks from multiple satellite constellations through geomagnetic ionospheric plasma (causing Faraday rotation) and changing satellite roll attitudes. Linear polarization (LP) suffers 20–30 dB polarization mismatch fading (blackouts). Dynamic LP/LHCP/RHCP switching with AR < 3 dB enables universal multi-satellite ground reception."),
-            ("WHERE", "Your Workspace: Phase-II/03_Fathima_Fitha/ | Starter Model: models/03_cp_asymmetric_gate.cst (patch zone X in [-0.35,+0.35], Y in [-0.25,+0.25], Z=0.20 mm) | Tools & Kubo Tables: materials_and_tools/ | Papers: papers/ | Upload ALL results to: Phase-II/03_Fathima_Fitha/results/."),
+            ("WHERE", "Your Workspace: Phase-II/03_Fathima_Fitha/ | Starter Model: models/03_cp_asymmetric_gate.cst (patch zone X in [-0.35,+0.35], Y in [-0.25,+0.25], Z=0.10 mm on Quartz) | Tools & Kubo Tables: materials_and_tools/ | Papers: papers/ | Upload ALL results to: Phase-II/03_Fathima_Fitha/results/."),
             ("WHEN", "Mid-Sprint Check (Dec 21, 2026): segmented patch geometry + initial TM10/TM01 split. Stage 1 HARD DEADLINE (Dec 28, 2026): verified LP/LHCP/RHCP switching (AR < 3 dB) + all CSV/PNGs uploaded to results/. Stage 2B merge: Dec 30, 2026."),
             ("HOW", "Partition the graphene patch (e.g., orthogonal X/Y segments, diagonal slots, or asymmetric corner-gated wings separated by >= 5–20 um capacitive isolation gaps) and assign independent Kubo surface impedances Zs(mu_cx) and Zs(mu_cy) from scripts/kubo_graphene.py to split degenerate TM10 and TM01 modes with equal amplitude and +/-90 deg phase difference."),
         ],
@@ -519,9 +519,9 @@ NON-NEGOTIABLE CONSTRAINTS (NEVER VIOLATE):
         ],
         "out_of_scope": [
             "Do NOT use PIN diodes, varactor diodes, or mechanical corner switches — all LP/LHCP/RHCP switching MUST be purely electrostatic via Kubo conductivity asymmetry.",
-            "Do NOT modify the silicon substrate (3.0x3.0x0.20 mm), CPW feed line / port at Y = -1.5 mm, or design DGS/AMC layers (Fidhil's track).",
+            "Do NOT modify the off-chip Quartz substrate (3.0x3.0x0.10 mm), CPW feed line / port at Y = -1.5 mm, or design DGS/AMC layers (Fidhil's track).",
             "Do NOT add parasitic side steering strips (Gautham G's track) or polysilicon DC choke lines yet (Gautham P's track) — just leave clean DC-isolated gaps between your gated graphene zones.",
-            "Do NOT allow any part of the segmented patch to touch cpw_gnd_left or cpw_gnd_right (keep >= 94 um clearance).",
+            "Do NOT allow any part of the segmented patch to touch cpw_gnd_left or cpw_gnd_right (keep >= 100 um clearance).",
         ],
         "steps": [
             "Open your pre-cloned starter Phase-II/03_Fathima_Fitha/models/03_cp_asymmetric_gate.cst and verify baseline LP resonance.",
@@ -546,8 +546,8 @@ NON-NEGOTIABLE CONSTRAINTS (NEVER VIOLATE):
 1. Work ONLY inside Phase-II/03_Fathima_Fitha/models/. Never edit ../../prototypes/basepaper.cst.
 2. Frequency band is STRICTLY 244–280 GHz (sweep 220–290 GHz), units mm/GHz, HF Frequency Domain Solver (Tetrahedral, 50 Ohm port, 2 modes).
 3. NO PIN diodes, varactors, or mechanical switches. Switching MUST be purely via Kubo conductivity asymmetry (mu_cx != mu_cy) from materials_and_tools/kubo_graphene.py & kubo_cst_tables/.
-4. Keep >= 5–10 um DC isolation gap between separately gated graphene regions and >= 94 um clearance to CPW ground planes.
-5. Do NOT change HR-Si substrate (3.0x3.0x0.20 mm), do NOT design DGS/AMC backing (Fidhil's track), and do NOT add parasitic side beam-steering strips (Gautham G's track).
+4. Keep >= 5–10 um DC isolation gap between separately gated graphene regions and >= 100 um clearance to CPW ground planes.
+5. Do NOT change off-chip Quartz substrate (3.0x3.0x0.10 mm, eps_r=3.78, tanD=0.0004), do NOT design DGS/AMC backing (Fidhil's track), and do NOT add parasitic side beam-steering strips (Gautham G's track).
 6. Save ALL 3 states (LP, LHCP, RHCP) results into results/: AR vs. freq, S11 vs. freq, LHCP/RHCP co-pol vs cross-pol gain, and 0/90 deg current rotation plots.""",
     },
     {
@@ -562,7 +562,7 @@ NON-NEGOTIABLE CONSTRAINTS (NEVER VIOLATE):
             ("WHO", "Gautham G Kumar. Works in parallel on the cloned baseline and hands off the verified lateral parasitic strip geometry (lengths, widths, lateral spacing d_para, and mu_c switching states) to Aswin (Lead) for Stage 2C integration."),
             ("WHAT", "Design two (or symmetric arrays of) sub-wavelength parasitic graphene strips flanking the main radiating patch along +/-X, gated between mu_c = 0.0 eV (transparent/director state) and mu_c = 1.0 eV (plasmonic reflector state) to steer the main radiation beam electronically by +/-30 to +/-40 deg (target +/-35 deg)."),
             ("WHY", "Ground stations and ESIM terminals must continuously track overhead LEO satellites moving at ~7.5 km/s (~90 min orbit) across the sky. Mechanical tracking gimbals are bulky, slow, and expensive, while >200 GHz semiconductor phase shifters suffer >6 dB insertion loss. Parasitic graphene director/reflector modulation lets the ground-station unit element steer +/-35 deg electronically with zero phase shifters."),
-            ("WHERE", "Your Workspace: Phase-II/04_Gautham_G_Kumar/ | Starter Model: models/04_beam_steering.cst (lateral zone |X| in [0.35,1.35], Y in [-0.30,+0.40], Z=0.20 mm, clear of CPW ground at Y<=-0.34) | Tools & Kubo Tables: materials_and_tools/ | Papers: papers/ | Upload ALL results to: Phase-II/04_Gautham_G_Kumar/results/."),
+            ("WHERE", "Your Workspace: Phase-II/04_Gautham_G_Kumar/ | Starter Model: models/04_beam_steering.cst (lateral zone |X| in [0.35,1.35], Y in [-0.30,+0.40], Z=0.10 mm on Quartz, clear of CPW ground at Y<=-0.34) | Tools & Kubo Tables: materials_and_tools/ | Papers: papers/ | Upload ALL results to: Phase-II/04_Gautham_G_Kumar/results/."),
             ("WHEN", "Mid-Sprint Check (Dec 21, 2026): initial parasitic strip spacing sweep & beam tilt check. Stage 1 HARD DEADLINE (Dec 28, 2026): symmetric -35/0/+35 deg steering + all CSV/PNGs uploaded to results/. Stage 2C merge: Dec 31, 2026."),
             ("HOW", "Add parasitic graphene strips (single strips or segmented sub-wavelength resonators) at distance d_para from the driven patch edges in 04_beam_steering.cst, apply Kubo surface impedances from scripts/kubo_graphene.py for (mu_L, mu_R) in {(0,0), (1.0,0.0), (0.0,1.0), (1.0,1.0)} eV, and analyze E-plane/H-plane farfield angle shifts."),
         ],
@@ -602,7 +602,7 @@ NON-NEGOTIABLE CONSTRAINTS (NEVER VIOLATE):
 2. Frequency band is STRICTLY 244–280 GHz (sweep 220–290 GHz), units mm/GHz, single Waveguide Port 1 at Y = -1.5 mm (50 Ohm, 2 modes).
 3. NO active phase shifters, multi-port beamformers, or PIN diodes — steering MUST be passive Yagi-Uda parasitic coupling modulated by Kubo mu_c in [0.0, 1.0] eV from materials_and_tools/kubo_cst_tables/.
 4. Keep parasitic strips strictly clear of cpw_gnd_left and cpw_gnd_right (>= 90 um Y-clearance) and clear of the driven patch (>= 40 um X-gap).
-5. Do NOT change the HR-Si substrate (3.0x3.0x0.20 mm), do NOT cut the driven patch for CP (Fathima's track), and do NOT build DGS/AMC layers (Fidhil's track).
+5. Do NOT change the off-chip Quartz substrate (3.0x3.0x0.10 mm, eps_r=3.78, tanD=0.0004), do NOT cut the driven patch for CP (Fathima's track), and do NOT build DGS/AMC layers (Fidhil's track).
 6. Save ALL outputs into results/: overlaid Left/Center/Right polar beam plots, S11 across all 4 states, SLL, scan loss, and surface current verification.""",
     },
     {
@@ -629,7 +629,7 @@ NON-NEGOTIABLE CONSTRAINTS (NEVER VIOLATE):
         ],
         "out_of_scope": [
             "Do NOT replace high-R polysilicon RF chokes with standard copper/gold DC bias lines without inductive spiral/radial stub chokes — copper lines without chokes destroy the 260 GHz radiation pattern.",
-            "Do NOT modify the core HR-Si substrate (3.0x3.0x0.20 mm), CPW port dimensions, or redesign Fidhil's AMC / Fathima's CP cuts / Gautham G's parasitic strips.",
+            "Do NOT modify the core off-chip Quartz substrate (3.0x3.0x0.10 mm, eps_r=3.78, tanD=0.0004), CPW port dimensions, or redesign Fidhil's AMC / Fathima's CP cuts / Gautham G's parasitic strips.",
             "Do NOT frame the Phase 2 verification around space-borne satellite qualification (atomic oxygen, LEO vacuum outgassing) — keep focus strictly on Ground Station / ESIM receiver performance and realistic satellite Tx EIRP assumptions.",
         ],
         "steps": [
@@ -653,7 +653,7 @@ NON-NEGOTIABLE CONSTRAINTS (NEVER VIOLATE):
 1. Work ONLY inside Phase-II/05_Gautham_P_Sankar/models/. Never edit ../../prototypes/basepaper.cst.
 2. Frequency band is STRICTLY 244–280 GHz (sweep 220–290 GHz), units mm/GHz, HF Frequency Domain Solver.
 3. Bias traces MUST use high-resistivity polysilicon (R_sheet >= 50 kOhm/sq) or proven RF chokes — NEVER unchoked copper/gold DC wires connected to the radiating patch.
-4. Keep DC pads away from the CPW Waveguide Port 1 (Y = -1.5 mm) and maintain >= 94 um clearance between patch and CPW ground.
+4. Keep DC pads away from the CPW Waveguide Port 1 (Y = -1.5 mm) and maintain >= 100 um clearance between patch and CPW ground.
 5. Link budget MUST model Ground Station Rx (T_sys, tropospheric H2O/rain fade, 500–1200 km LEO slant path, Faraday polarization loss, single-element vs array scaling) matching materials_and_tools/Project_Phase_1_Detailed_Report.md Section 2 & 5.""",
     },
 ]
@@ -683,7 +683,7 @@ def build_member_section(doc: Document, m: dict[str, Any], standalone: bool = Tr
             f"PROJECT ARTEMIS — PHASE 2 WORK ASSIGNMENT ({m['id']})",
             f"Assigned To: {m['name']}  |  {m['role']}",
             [
-                ("Project Title", "Multi-Reconfigurable Graphene Antenna with Metasurface Backing for Sub-THz LEO Ground Stations"),
+                ("Project Title", "Multi-Reconfigurable Off-Chip Graphene Antenna with Metasurface Backing for 6G & Sub-THz LEO Ground Stations"),
                 ("Assigned Member", f"{m['name']} ({m['role']})"),
                 ("Owned Track", m["track"]),
                 ("Sprint Deadlines", "Mid-Sprint Check: Dec 21, 2026 | Stage 1 Due: Dec 28, 2026 | Final Sign-Off: Jan 4, 2027"),
@@ -762,7 +762,7 @@ def generate_master_doc() -> Path:
         "PROJECT ARTEMIS — PHASE 2 MASTER WORK ASSIGNMENT",
         "Controlled Engineering Specification, Anti-Drift Guardrails, 5W+1H & Required Deliverables (5 Members)",
         [
-            ("Project Title", "Multi-Reconfigurable Graphene Antenna with Metasurface Backing for Sub-THz LEO Ground Stations"),
+            ("Project Title", "Multi-Reconfigurable Off-Chip Graphene Antenna with Metasurface Backing for 6G & Sub-THz LEO Ground Stations"),
             ("Team (5 Members)", "Aswin V A (Lead), Fidhil Ashraf, Fathima Fitha, Gautham G Kumar, Gautham P Sankar"),
             ("Application Focus", "Ground Station / ESIM Terminal Antenna Element (Option 1: Single-Element CST Core + Ground-Rx Array Link Budget)"),
             ("Sprint Deadlines", "Mid-Sprint: Dec 21, 2026 | Stage 1 Hard Deadline: Dec 28, 2026 | Final Sign-Off: Jan 4, 2027"),

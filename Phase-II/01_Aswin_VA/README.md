@@ -2,7 +2,7 @@
 
 **Role:** Team Lead, System Architect, Automation & Final Integration  
 **Track:** Master Integration, CST Automation & Full Co-Simulation (Milestone 0 & 4)  
-**Application Focus:** 244–280 GHz Sub-THz Ground Station / ESIM Receiver Element for LEO Links  
+**Application Focus:** 244–280 GHz 6G & Future Sub-THz LEO Ground Station / ESIM **Off-Chip** Antenna Element (Fused Silica / Quartz)  
 **Deadlines:** Mid-Sprint Dec 21, 2026 | **Stage 1 Due Dec 28, 2026** | **Final Sign-Off Jan 4, 2027**  
 **Assignment Brief (`.docx`):** `01_Aswin_VA_Work_Assignment.docx` *(read this first & give it to your AI agent)*
 
@@ -17,4 +17,4 @@
 - **`papers/`**: Curated research papers specific to your track + Base Paper.
 - **`results/`**: Upload all exported CSVs and PNG plots here (see `results/UPLOAD_RESULTS_HERE.md`).
 
-> **CRITICAL REMINDER:** Target band is strictly **244–280 GHz** (CST sweep **220–290 GHz**), on **200 um HR-Si** ($arepsilon_r = 11.9$), using **Kubo electrostatic graphene tuning** (no PIN diodes/varactors).
+> **CRITICAL REMINDER:** Target band is strictly **244–280 GHz** (CST sweep **220–290 GHz**), on **100 um off-chip Fused Silica / Quartz** ($\varepsilon_r = 3.78$, $\tan\delta = 0.0004$), using **Kubo electrostatic graphene tuning** via 20 nm ALD $\text{HfO}_2$ (no PIN diodes/varactors).
